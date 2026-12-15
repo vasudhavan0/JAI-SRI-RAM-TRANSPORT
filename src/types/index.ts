@@ -55,6 +55,11 @@ export interface LocaleDictionary {
     readonly primaryCta: string;
     readonly secondaryCta: string;
     readonly scrollHint: string;
+    readonly milestones: readonly {
+      readonly step: string;
+      readonly title: string;
+      readonly subtitle: string;
+    }[];
   };
   readonly about: {
     readonly eyebrow: string;
@@ -89,6 +94,8 @@ export interface LocaleDictionary {
     readonly eyebrow: string;
     readonly title: string;
     readonly description: string;
+    readonly corridorsTitle: string;
+    readonly corridors: readonly string[];
     readonly items: readonly {
       readonly title: string;
       readonly description: string;
@@ -103,7 +110,24 @@ export interface LocaleDictionary {
     readonly locationTitle: string;
     readonly whatsappLabel: string;
     readonly callLabel: string;
+    readonly quoteForm: {
+      readonly title: string;
+      readonly subtitle: string;
+      readonly pickupLabel: string;
+      readonly pickupPlaceholder: string;
+      readonly dropLabel: string;
+      readonly dropPlaceholder: string;
+      readonly cargoLabel: string;
+      readonly cargoPlaceholder: string;
+      readonly frequencyLabel: string;
+      readonly oneTime: string;
+      readonly contract: string;
+      readonly phoneLabel: string;
+      readonly phonePlaceholder: string;
+      readonly submitWhatsApp: string;
+    };
   };
+  readonly whatsappFloatLabel: string;
   readonly footer: {
     readonly rights: string;
     readonly regionNote: string;

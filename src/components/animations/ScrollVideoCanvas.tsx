@@ -7,20 +7,29 @@ import { getFramePath, HERO_FRAME_SEQUENCE } from "@/lib/utils";
 interface ScrollVideoCanvasProps {
   /** Ref to the outer section that controls the ScrollTrigger pin/scrub range. */
   triggerRef: RefObject<HTMLElement | null>;
+  /** Optional callback receiving normalized scroll progress (0 to 1). */
+  onProgressChange?: (progress: number) => void;
   className?: string;
 }
 
 /**
  * Draws the 39-frame WebP sequence from /public/frames onto a DPR-aware
- * HTML5 canvas, scrubbed smoothly by GSAP ScrollTrigger.
+ * HTML5 canvas inside requestAnimationFrame, scrubbed smoothly by GSAP ScrollTrigger.
  */
 export function ScrollVideoCanvas({
   triggerRef,
+  onProgressChange,
   className = "",
 }: ScrollVideoCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const imagesRef = useRef<Array<HTMLImageElement | null>>([]);
   const currentFrameRef = useRef<number>(0);
+  const rafIdRef = useRef<number | null>(null);
+  const onProgressRef = useRef(onProgressChange);
+
+  useEffect(() => {
+    onProgressRef.current = onProgressChange;
+  }, [onProgressChange]);
 
   const drawFrame = useCallback((frameIndex: number) => {
     const canvas = canvasRef.current;
@@ -29,7 +38,6 @@ export function ScrollVideoCanvas({
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    // Fallback to nearest loaded frame if the target frame is still decoding
     let img = imagesRef.current[frameIndex];
     if (!img || !img.complete || img.naturalWidth === 0) {
       for (let offset = 1; offset < HERO_FRAME_SEQUENCE.totalFrames; offset++) {
@@ -63,7 +71,6 @@ export function ScrollVideoCanvas({
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, width, height);
 
-    // Cover-fit image into canvas
     const imgRatio = img.naturalWidth / img.naturalHeight;
     const canvasRatio = width / height;
 
@@ -85,7 +92,19 @@ export function ScrollVideoCanvas({
     ctx.drawImage(img, offsetX, offsetY, drawW, drawH);
   }, []);
 
-  // Preload frame 1 immediately, then progressively load remaining frames
+  const scheduleDraw = useCallback(
+    (frameIndex: number) => {
+      if (rafIdRef.current !== null) {
+        cancelAnimationFrame(rafIdRef.current);
+      }
+      rafIdRef.current = requestAnimationFrame(() => {
+        rafIdRef.current = null;
+        drawFrame(frameIndex);
+      });
+    },
+    [drawFrame]
+  );
+
   useEffect(() => {
     const total = HERO_FRAME_SEQUENCE.totalFrames;
     imagesRef.current = new Array<HTMLImageElement | null>(total).fill(null);
@@ -100,7 +119,7 @@ export function ScrollVideoCanvas({
         if (cancelled) return;
         imagesRef.current[zeroBasedIndex] = img;
         if (zeroBasedIndex === currentFrameRef.current) {
-          drawFrame(zeroBasedIndex);
+          scheduleDraw(zeroBasedIndex);
         }
       };
     };
@@ -110,30 +129,32 @@ export function ScrollVideoCanvas({
       loadFrame(i);
     }
 
-    const handleResize = () => drawFrame(currentFrameRef.current);
+    const handleResize = () => scheduleDraw(currentFrameRef.current);
     window.addEventListener("resize", handleResize, { passive: true });
 
     return () => {
       cancelled = true;
       window.removeEventListener("resize", handleResize);
+      if (rafIdRef.current !== null) {
+        cancelAnimationFrame(rafIdRef.current);
+      }
     };
-  }, [drawFrame]);
+  }, [scheduleDraw]);
 
   useGSAPAnimation(
     ({ gsap, reducedMotion }) => {
       const triggerEl = triggerRef.current;
       if (!triggerEl || reducedMotion) {
-        drawFrame(0);
+        scheduleDraw(0);
         return;
       }
 
-      const state = { frame: 0 };
       const maxIndex = HERO_FRAME_SEQUENCE.totalFrames - 1;
+      const state = { progress: 0 };
 
       gsap.to(state, {
-        frame: maxIndex,
+        progress: 1,
         ease: "none",
-        snap: "frame",
         scrollTrigger: {
           trigger: triggerEl,
           start: "top top",
@@ -144,15 +165,19 @@ export function ScrollVideoCanvas({
           invalidateOnRefresh: true,
         },
         onUpdate: () => {
-          const nextFrame = Math.round(state.frame);
+          onProgressRef.current?.(state.progress);
+          const nextFrame = Math.min(
+            maxIndex,
+            Math.max(0, Math.round(state.progress * maxIndex))
+          );
           if (nextFrame !== currentFrameRef.current) {
             currentFrameRef.current = nextFrame;
-            drawFrame(nextFrame);
+            scheduleDraw(nextFrame);
           }
         },
       });
     },
-    { scope: triggerRef, deps: [drawFrame] }
+    { scope: triggerRef, deps: [scheduleDraw] }
   );
 
   return (

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
 import { LocaleProvider } from "@/components/providers/LocaleProvider";
+import { BUSINESS_INFO } from "@/lib/utils";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -63,12 +64,37 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    name: BUSINESS_INFO.name,
+    url: siteUrl,
+    email: BUSINESS_INFO.email,
+    telephone: [...BUSINESS_INFO.phones],
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Chennai",
+      addressRegion: "Tamil Nadu",
+      addressCountry: "IN",
+    },
+    areaServed: {
+      "@type": "State",
+      name: "Tamil Nadu",
+    },
+    description:
+      "Commercial and industrial road goods transportation across Chennai and Tamil Nadu with approximately 30 years of experience.",
+  };
+
   return (
     <html
       lang="en"
       className={`${spaceGrotesk.variable} ${inter.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-bg-primary text-text-primary">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
         <LocaleProvider>{children}</LocaleProvider>
       </body>
     </html>

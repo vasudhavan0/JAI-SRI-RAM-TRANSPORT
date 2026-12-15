@@ -6,6 +6,7 @@ import { FleetSection } from "@/components/sections/FleetSection";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { IndustriesSection } from "@/components/sections/IndustriesSection";
 import { ServicesSection } from "@/components/sections/ServicesSection";
+import { WhatsAppFloat } from "@/components/ui/WhatsAppFloat";
 
 export default function HomePage() {
   return (
@@ -20,6 +21,7 @@ export default function HomePage() {
         <ContactSection />
       </main>
       <Footer />
+      <WhatsAppFloat />
     </>
   );
 }

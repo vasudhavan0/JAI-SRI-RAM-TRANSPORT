@@ -24,6 +24,23 @@ export const en: LocaleDictionary = {
     primaryCta: "Request Transport",
     secondaryCta: "Explore Services",
     scrollHint: "Scroll to experience",
+    milestones: [
+      {
+        step: "01",
+        title: "~30 Years on the Road",
+        subtitle: "Decades of proven commercial goods movement from Chennai.",
+      },
+      {
+        step: "02",
+        title: "Chennai to All of Tamil Nadu",
+        subtitle: "Connecting industrial estates, factories, and storage hubs.",
+      },
+      {
+        step: "03",
+        title: "Dedicated Factory & Warehouse Dispatch",
+        subtitle: "Reliable scheduled and contract road freight execution.",
+      },
+    ],
   },
   about: {
     eyebrow: "Three Decades on the Road",
@@ -94,6 +111,18 @@ export const en: LocaleDictionary = {
     title: "Partnering with Tamil Nadu’s Industrial Backbone",
     description:
       "Tailored for organizations that depend on predictable, safe, and punctual road goods transportation.",
+    corridorsTitle: "Tamil Nadu Key Industrial Corridors",
+    corridors: [
+      "Chennai",
+      "Ambattur",
+      "Sriperumbudur",
+      "Oragadam",
+      "Hosur",
+      "Coimbatore",
+      "Tiruppur",
+      "Trichy",
+      "Madurai",
+    ],
     items: [
       {
         title: "Manufacturing Companies",
@@ -123,7 +152,24 @@ export const en: LocaleDictionary = {
     locationTitle: "Base & Coverage",
     whatsappLabel: "WhatsApp",
     callLabel: "Call",
+    quoteForm: {
+      title: "Quick Dispatch / Quote Request",
+      subtitle: "Send your route details directly to our dispatch desk on WhatsApp.",
+      pickupLabel: "Pickup Location",
+      pickupPlaceholder: "e.g. Ambattur Industrial Estate, Chennai",
+      dropLabel: "Drop Location",
+      dropPlaceholder: "e.g. Hosur / Coimbatore",
+      cargoLabel: "Cargo Type / Load Details",
+      cargoPlaceholder: "e.g. Industrial machinery parts, pallets",
+      frequencyLabel: "Trip Frequency",
+      oneTime: "One-Time Trip",
+      contract: "Regular Contract",
+      phoneLabel: "Contact Phone",
+      phonePlaceholder: "e.g. +91 98XXXXXXXX",
+      submitWhatsApp: "Send Quote via WhatsApp",
+    },
   },
+  whatsappFloatLabel: "Chat on WhatsApp",
   footer: {
     rights: "JAI SRI RAM TRANSPORT. All rights reserved.",
     regionNote: "Chennai, Tamil Nadu, India",

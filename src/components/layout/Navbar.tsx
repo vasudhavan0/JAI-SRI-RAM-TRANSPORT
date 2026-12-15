@@ -23,9 +23,44 @@ export function Navbar() {
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-10">
         <a
           href="#"
-          className="font-heading text-xs font-bold uppercase tracking-[0.16em] text-text-primary sm:text-sm"
+          className="inline-flex items-center gap-2.5 font-heading text-xs font-bold uppercase tracking-[0.16em] text-text-primary sm:text-sm"
         >
-          {t.brandName}
+          <svg
+            width="28"
+            height="28"
+            viewBox="0 0 32 32"
+            fill="none"
+            aria-hidden="true"
+            className="shrink-0"
+          >
+            <rect
+              x="1"
+              y="1"
+              width="30"
+              height="30"
+              rx="7"
+              fill="#141B24"
+              stroke="#F29A38"
+              strokeWidth="1.5"
+            />
+            <path
+              d="M6 20H21V11H6V20Z"
+              fill="#1A232E"
+              stroke="#FFFFFF"
+              strokeWidth="1.5"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M21 14H25.2L27 17.2V20H21V14Z"
+              fill="#F29A38"
+              stroke="#F29A38"
+              strokeWidth="1.2"
+              strokeLinejoin="round"
+            />
+            <circle cx="10.5" cy="22" r="2.2" fill="#F29A38" />
+            <circle cx="23.5" cy="22" r="2.2" fill="#F29A38" />
+          </svg>
+          <span>{t.brandName}</span>
         </a>
 
         <nav
