@@ -4,6 +4,8 @@ import { Mail, MapPin, Phone } from "lucide-react";
 import { useLocale } from "@/components/providers/LocaleProvider";
 import { BUSINESS_INFO } from "@/lib/utils";
 
+const COPYRIGHT_YEAR = 2026;
+
 export function Footer() {
   const { t } = useLocale();
 
@@ -42,7 +44,7 @@ export function Footer() {
       </div>
 
       <div className="mx-auto mt-8 max-w-7xl border-t border-border-subtle pt-6 text-xs text-text-secondary">
-        © {new Date().getFullYear()} {t.footer.rights}
+        © {COPYRIGHT_YEAR} {t.footer.rights}
       </div>
     </footer>
   );
