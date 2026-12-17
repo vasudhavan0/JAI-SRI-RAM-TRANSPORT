@@ -27,7 +27,7 @@ function WheelAssembly({
         <group key={idx} position={[0, 0, zOffset]}>
           {/* Rubber Tire */}
           <mesh rotation={[Math.PI / 2, 0, 0]} castShadow receiveShadow>
-            <cylinderGeometry args={[0.46, 0.46, 0.27, 32]} />
+            <cylinderGeometry args={[0.48, 0.48, 0.27, 32]} />
             <meshStandardMaterial
               color="#14171C"
               roughness={0.86}
@@ -36,30 +36,30 @@ function WheelAssembly({
           </mesh>
           {/* Tire Sidewall Bevel */}
           <mesh>
-            <torusGeometry args={[0.37, 0.095, 12, 32]} />
+            <torusGeometry args={[0.38, 0.1, 12, 32]} />
             <meshStandardMaterial
-              color="#1A1E24"
+              color="#191D24"
               roughness={0.84}
               metalness={0.1}
             />
           </mesh>
-          {/* Brushed Alloy Rim */}
+          {/* Silver Steel Wheel Rim */}
           <mesh rotation={[Math.PI / 2, 0, 0]}>
-            <cylinderGeometry args={[0.25, 0.25, 0.285, 24]} />
+            <cylinderGeometry args={[0.26, 0.26, 0.285, 24]} />
             <meshStandardMaterial
-              color="#D4DCE3"
-              metalness={0.92}
-              roughness={0.18}
+              color="#D8E0E8"
+              metalness={0.9}
+              roughness={0.2}
             />
           </mesh>
-          {/* Hub Cap */}
+          {/* Center Hub Cap */}
           <mesh
             position={[0, 0, 0.145 * sideSign]}
             rotation={[Math.PI / 2, 0, 0]}
           >
             <cylinderGeometry args={[0.1, 0.12, 0.05, 16]} />
             <meshStandardMaterial
-              color="#2E3642"
+              color="#2A313C"
               metalness={0.82}
               roughness={0.28}
             />
@@ -117,7 +117,6 @@ function HighwayEnvironment() {
 
   return (
     <group>
-      {/* Distant Ground Terrain */}
       <mesh
         rotation={[-Math.PI / 2, 0, 0]}
         position={[0, -0.025, 0]}
@@ -131,7 +130,6 @@ function HighwayEnvironment() {
         />
       </mesh>
 
-      {/* Asphalt Highway Surface */}
       <mesh
         rotation={[-Math.PI / 2, 0, 0]}
         position={[0, -0.01, 0]}
@@ -145,7 +143,6 @@ function HighwayEnvironment() {
         />
       </mesh>
 
-      {/* Highway Shoulder Lines */}
       {[-3.1, 3.1].map((z, idx) => (
         <mesh
           key={idx}
@@ -160,7 +157,6 @@ function HighwayEnvironment() {
         </mesh>
       ))}
 
-      {/* Dashed Center Lane Markings */}
       {dashes.map((x, idx) => (
         <mesh
           key={idx}
@@ -175,183 +171,154 @@ function HighwayEnvironment() {
   );
 }
 
-function RealisticCargoTruck() {
+function RealisticOpenBodyTruck() {
   const truckRef = useRef<THREE.Group | null>(null);
 
+  const TRUCK_ORANGE = "#E85C27";
+  const DARK_CHASSIS = "#171B21";
+
+  // Sculpted cab side profile matching the Indian commercial cab
   const cabGeometry = useMemo(() => {
     const shape = new THREE.Shape();
-    shape.moveTo(-0.85, 0);
-    shape.lineTo(0.85, 0);
-    shape.lineTo(0.85, 1.58);
-    shape.lineTo(-0.42, 1.58);
-    shape.lineTo(-0.82, 0.92);
-    shape.lineTo(-0.85, 0.45);
+    shape.moveTo(-0.84, 0);
+    shape.lineTo(0.84, 0);
+    shape.lineTo(0.84, 1.66);
+    shape.lineTo(-0.52, 1.66);
+    shape.lineTo(-0.84, 0.92);
+    shape.lineTo(-0.84, 0.42);
     shape.closePath();
 
     const geom = new THREE.ExtrudeGeometry(shape, {
-      depth: 1.88,
+      depth: 1.94,
       bevelEnabled: true,
-      bevelThickness: 0.06,
-      bevelSize: 0.05,
+      bevelThickness: 0.05,
+      bevelSize: 0.04,
       bevelSegments: 4,
     });
     geom.center();
     return geom;
   }, []);
 
-  const fairingGeometry = useMemo(() => {
-    const shape = new THREE.Shape();
-    shape.moveTo(-0.62, 0);
-    shape.lineTo(0.62, 0);
-    shape.lineTo(0.62, 0.56);
-    shape.lineTo(-0.1, 0.28);
-    shape.closePath();
-
-    const geom = new THREE.ExtrudeGeometry(shape, {
-      depth: 1.66,
-      bevelEnabled: true,
-      bevelThickness: 0.04,
-      bevelSize: 0.04,
-      bevelSegments: 3,
-    });
-    geom.center();
-    return geom;
-  }, []);
-
+  // Vertical corrugated rib positions along the 4.55m open cargo body
   const ribPositions = useMemo(() => {
     const ribs: number[] = [];
-    for (let x = -2.05; x <= 2.05; x += 0.24) {
+    for (let x = -2.1; x <= 2.1; x += 0.28) {
       ribs.push(Number(x.toFixed(2)));
     }
     return ribs;
   }, []);
 
+  // Overhead tarpaulin/rope rack posts
+  const rackPostPositions = useMemo(
+    () => [-2.22, -1.35, -0.45, 0.45, 1.35, 2.22],
+    []
+  );
+
   return (
     <group ref={truckRef} position={[0.15, 0, 0]}>
       {/* Twin Chassis Frame Rails */}
-      {[-0.45, 0.45].map((z, idx) => (
-        <mesh key={idx} position={[0.15, 0.62, z]} castShadow receiveShadow>
-          <boxGeometry args={[6.4, 0.2, 0.14]} />
+      {[-0.44, 0.44].map((z, idx) => (
+        <mesh key={idx} position={[0.25, 0.64, z]} castShadow receiveShadow>
+          <boxGeometry args={[6.2, 0.2, 0.14]} />
           <meshStandardMaterial
-            color="#171C23"
+            color={DARK_CHASSIS}
             metalness={0.75}
-            roughness={0.42}
+            roughness={0.44}
           />
         </mesh>
       ))}
 
       {/* Chassis Crossmembers */}
-      {[-2.4, -1.0, 0.5, 2.0, 3.1].map((x, idx) => (
-        <mesh key={idx} position={[x, 0.62, 0]} castShadow>
-          <boxGeometry args={[0.12, 0.18, 0.96]} />
+      {[-2.2, -0.8, 0.6, 2.0, 3.1].map((x, idx) => (
+        <mesh key={idx} position={[x, 0.64, 0]} castShadow>
+          <boxGeometry args={[0.12, 0.18, 0.94]} />
           <meshStandardMaterial
-            color="#1E252E"
+            color="#1F252E"
             metalness={0.75}
             roughness={0.45}
           />
         </mesh>
       ))}
 
-      {/* Aluminum Diesel Fuel Tank */}
+      {/* Fuel Tank & Underbody Equipment */}
       <mesh
-        position={[-0.75, 0.58, 0.72]}
+        position={[-0.45, 0.6, 0.68]}
         rotation={[0, 0, Math.PI / 2]}
         castShadow
       >
-        <cylinderGeometry args={[0.24, 0.24, 1.05, 24]} />
+        <cylinderGeometry args={[0.22, 0.22, 0.95, 24]} />
         <meshStandardMaterial
-          color="#C9D2DC"
-          metalness={0.94}
-          roughness={0.18}
+          color="#262C35"
+          metalness={0.65}
+          roughness={0.38}
         />
       </mesh>
-      {[-1.05, -0.45].map((x, idx) => (
-        <mesh
-          key={idx}
-          position={[x, 0.58, 0.72]}
-          rotation={[0, 0, Math.PI / 2]}
-        >
-          <cylinderGeometry args={[0.248, 0.248, 0.04, 24]} />
-          <meshStandardMaterial color="#1A232E" metalness={0.6} roughness={0.5} />
+      <mesh position={[-0.45, 0.6, -0.68]} castShadow>
+        <boxGeometry args={[0.78, 0.34, 0.34]} />
+        <meshStandardMaterial
+          color="#1D232B"
+          metalness={0.6}
+          roughness={0.48}
+        />
+      </mesh>
+
+      {/* Rear Exhaust Tailpipe */}
+      <mesh position={[3.2, 0.56, -0.52]} rotation={[0, 0, Math.PI / 2]}>
+        <cylinderGeometry args={[0.048, 0.048, 0.7, 14]} />
+        <meshStandardMaterial
+          color="#C8D0D8"
+          metalness={0.9}
+          roughness={0.22}
+        />
+      </mesh>
+
+      {/* Side Underrun Bars */}
+      {[-0.95, 0.95].map((z, idx) => (
+        <mesh key={idx} position={[0.55, 0.55, z]}>
+          <boxGeometry args={[2.1, 0.07, 0.04]} />
+          <meshStandardMaterial
+            color="#262C35"
+            metalness={0.7}
+            roughness={0.4}
+          />
         </mesh>
       ))}
 
-      {/* Battery Box & Air Reservoirs */}
-      <mesh position={[-0.75, 0.58, -0.72]} castShadow>
-        <boxGeometry args={[0.85, 0.36, 0.36]} />
-        <meshStandardMaterial color="#1E2733" metalness={0.6} roughness={0.5} />
-      </mesh>
-
-      {/* Side Underrun Safety Rails */}
-      {[-0.95, 0.95].map((z, idx) => (
-        <group key={idx} position={[0.45, 0.52, z]}>
-          <mesh>
-            <boxGeometry args={[1.65, 0.06, 0.04]} />
-            <meshStandardMaterial
-              color="#CBD5E1"
-              metalness={0.75}
-              roughness={0.3}
-            />
-          </mesh>
-          <mesh position={[0, 0.12, 0]}>
-            <boxGeometry args={[1.65, 0.06, 0.04]} />
-            <meshStandardMaterial
-              color="#CBD5E1"
-              metalness={0.75}
-              roughness={0.3}
-            />
-          </mesh>
-        </group>
-      ))}
-
-      {/* Rear Dual Mudguards */}
-      {[-0.88, 0.88].map((z, idx) => (
-        <mesh key={idx} position={[1.7, 0.98, z]} castShadow>
-          <boxGeometry args={[2.35, 0.08, 0.52]} />
+      {/* Rear Axle Mudguards */}
+      {[-0.92, 0.92].map((z, idx) => (
+        <mesh key={idx} position={[2.05, 0.96, z]} castShadow>
+          <boxGeometry args={[1.35, 0.08, 0.52]} />
           <meshStandardMaterial
-            color="#13181F"
+            color="#13171D"
             metalness={0.3}
             roughness={0.75}
           />
         </mesh>
       ))}
 
-      {/* Heavy Duty Cab Assembly (Pearl White Metallic + Saffron Orange Trim) */}
-      <group position={[-2.15, 1.48, 0]}>
+      {/* Front Orange Commercial Cab */}
+      <group position={[-2.05, 1.56, 0]}>
         <mesh geometry={cabGeometry} castShadow receiveShadow>
           <meshPhysicalMaterial
-            color="#E2E8F0"
-            metalness={0.22}
-            roughness={0.22}
-            clearcoat={0.95}
-            clearcoatRoughness={0.12}
+            color={TRUCK_ORANGE}
+            metalness={0.18}
+            roughness={0.26}
+            clearcoat={0.85}
+            clearcoatRoughness={0.16}
           />
         </mesh>
 
-        {/* Saffron Orange Aerodynamic Roof Fairing */}
-        <mesh geometry={fairingGeometry} position={[0.16, 1.06, 0]} castShadow>
-          <meshPhysicalMaterial
-            color="#F29A38"
-            metalness={0.2}
-            roughness={0.22}
-            clearcoat={0.9}
-            clearcoatRoughness={0.12}
-          />
-        </mesh>
-
-        {/* Sun Visor */}
-        <mesh position={[-0.65, 0.72, 0]} rotation={[0, 0, -0.22]}>
-          <boxGeometry args={[0.26, 0.04, 1.88]} />
+        {/* Black Windshield Surround & Front Windshield */}
+        <mesh position={[-0.72, 0.42, 0]} rotation={[0, 0, -0.37]}>
+          <boxGeometry args={[0.05, 0.84, 1.84]} />
           <meshStandardMaterial
-            color="#141920"
-            metalness={0.6}
-            roughness={0.28}
+            color="#16191F"
+            metalness={0.4}
+            roughness={0.55}
           />
         </mesh>
-
-        {/* Tinted Reflective Front Windshield */}
-        <mesh position={[-0.66, 0.36, 0]} rotation={[0, 0, -0.49]}>
-          <boxGeometry args={[0.04, 0.66, 1.72]} />
+        <mesh position={[-0.735, 0.45, 0]} rotation={[0, 0, -0.37]}>
+          <boxGeometry args={[0.04, 0.72, 1.72]} />
           <meshPhysicalMaterial
             color="#0B131E"
             metalness={0.15}
@@ -361,12 +328,93 @@ function RealisticCargoTruck() {
           />
         </mesh>
 
-        {/* Side Windows */}
-        {[-0.98, 0.98].map((z, idx) => (
-          <mesh key={idx} position={[-0.12, 0.35, z]}>
-            <boxGeometry args={[0.85, 0.5, 0.03]} />
+        {/* Twin Windshield Wipers */}
+        {[-0.42, 0.36].map((z, idx) => (
+          <mesh
+            key={idx}
+            position={[-0.86, 0.16, z]}
+            rotation={[0.25, 0, -0.37]}
+          >
+            <boxGeometry args={[0.02, 0.03, 0.52]} />
+            <meshStandardMaterial color="#0E1116" roughness={0.6} />
+          </mesh>
+        ))}
+
+        {/* White Horizontal Stripe Below Windshield */}
+        <mesh position={[-0.89, -0.02, 0]}>
+          <boxGeometry args={[0.03, 0.06, 1.86]} />
+          <meshStandardMaterial color="#F8FAFC" roughness={0.35} />
+        </mesh>
+
+        {/* Trapezoidal Matte-Black Front Grille */}
+        <mesh position={[-0.89, -0.34, 0]}>
+          <boxGeometry args={[0.05, 0.44, 1.22]} />
+          <meshStandardMaterial
+            color="#1B1F26"
+            metalness={0.35}
+            roughness={0.65}
+          />
+        </mesh>
+        {/* Center Chrome Emblem Ring */}
+        <mesh position={[-0.92, -0.26, 0]} rotation={[0, 0, Math.PI / 2]}>
+          <cylinderGeometry args={[0.11, 0.11, 0.03, 24]} />
+          <meshStandardMaterial
+            color="#E2E8F0"
+            metalness={0.95}
+            roughness={0.15}
+          />
+        </mesh>
+
+        {/* Angled Corner Headlights */}
+        {[-0.76, 0.76].map((z, idx) => (
+          <mesh key={idx} position={[-0.88, -0.44, z]}>
+            <boxGeometry args={[0.08, 0.24, 0.3]} />
+            <meshStandardMaterial
+              color="#FFFDF7"
+              emissive="#FFF1D0"
+              emissiveIntensity={1.6}
+              roughness={0.1}
+            />
+          </mesh>
+        ))}
+
+        {/* Matching Orange Heavy Front Bumper */}
+        <mesh position={[-0.86, -0.74, 0]} castShadow>
+          <boxGeometry args={[0.26, 0.26, 2.02]} />
+          <meshPhysicalMaterial
+            color={TRUCK_ORANGE}
+            metalness={0.18}
+            roughness={0.28}
+            clearcoat={0.75}
+          />
+        </mesh>
+        {/* Bumper Center Black Air Intake Vents */}
+        <mesh position={[-0.99, -0.74, 0]}>
+          <boxGeometry args={[0.03, 0.12, 0.86]} />
+          <meshStandardMaterial color="#14181E" roughness={0.7} />
+        </mesh>
+        {/* Bumper Fog Lamps */}
+        {[-0.82, 0.82].map((z, idx) => (
+          <mesh
+            key={idx}
+            position={[-0.99, -0.74, z]}
+            rotation={[0, 0, Math.PI / 2]}
+          >
+            <cylinderGeometry args={[0.055, 0.055, 0.04, 16]} />
+            <meshStandardMaterial
+              color="#FFF8E7"
+              emissive="#FFE4B5"
+              emissiveIntensity={1.4}
+            />
+          </mesh>
+        ))}
+
+        {/* Side Windows & Black Window Frames */}
+        {[-1.01, 1.01].map((z, idx) => (
+          <mesh key={idx} position={[-0.08, 0.42, z]}>
+            <boxGeometry args={[0.88, 0.56, 0.03]} />
             <meshPhysicalMaterial
-              color="#0D1622"
+              color="#0D1520"
               metalness={0.15}
               roughness={0.05}
               clearcoat={1}
@@ -374,159 +422,193 @@ function RealisticCargoTruck() {
           </mesh>
         ))}
 
-        {/* Chrome Slatted Radiator Grille */}
-        <mesh position={[-0.88, -0.18, 0]}>
-          <boxGeometry args={[0.05, 0.52, 1.24]} />
-          <meshStandardMaterial
-            color="#141920"
-            metalness={0.8}
-            roughness={0.28}
-          />
-        </mesh>
-        {[-0.08, -0.18, -0.28].map((y, idx) => (
-          <mesh key={idx} position={[-0.9, y, 0]}>
-            <boxGeometry args={[0.03, 0.035, 1.16]} />
+        {/* Yellow Reflective Safety Tape on Cab Doors */}
+        {[-1.02, 1.02].map((z, idx) => (
+          <mesh key={idx} position={[0.1, -0.34, z]}>
+            <boxGeometry args={[1.1, 0.055, 0.02]} />
             <meshStandardMaterial
-              color="#E2E8F0"
-              metalness={0.96}
-              roughness={0.12}
+              color="#FACC15"
+              emissive="#EAB308"
+              emissiveIntensity={0.25}
+              roughness={0.3}
             />
           </mesh>
         ))}
 
-        {/* Saffron Orange Cab Accent Trim */}
-        <mesh position={[-0.89, -0.46, 0]}>
-          <boxGeometry args={[0.04, 0.09, 1.76]} />
-          <meshStandardMaterial
-            color="#F29A38"
-            metalness={0.25}
-            roughness={0.28}
-          />
-        </mesh>
-
-        {/* Heavy Front Bumper */}
-        <mesh position={[-0.85, -0.68, 0]} castShadow>
-          <boxGeometry args={[0.28, 0.28, 2.02]} />
-          <meshStandardMaterial
-            color="#1A2029"
-            metalness={0.55}
-            roughness={0.38}
-          />
-        </mesh>
-
-        {/* Warm LED Headlights */}
-        {[-0.72, 0.72].map((z, idx) => (
-          <mesh key={idx} position={[-0.96, -0.64, z]}>
-            <boxGeometry args={[0.05, 0.14, 0.26]} />
-            <meshStandardMaterial
-              color="#FFF9EB"
-              emissive="#FFE4B5"
-              emissiveIntensity={2.1}
-            />
+        {/* Black Wheel Arch Flares */}
+        {[-0.98, 0.98].map((z, idx) => (
+          <mesh key={idx} position={[-0.05, -0.76, z]}>
+            <boxGeometry args={[1.05, 0.12, 0.12]} />
+            <meshStandardMaterial color="#151920" roughness={0.75} />
           </mesh>
         ))}
 
-        {/* Side Mirrors */}
-        {[-1.08, 1.08].map((z, idx) => (
-          <group key={idx} position={[-0.5, 0.34, z]}>
+        {/* Tall Commercial Side Mirrors + Kerb Mirror */}
+        {[-1.16, 1.16].map((z, idx) => (
+          <group key={idx} position={[-0.45, 0.36, z]}>
             <mesh>
-              <boxGeometry args={[0.06, 0.34, 0.1]} />
+              <boxGeometry args={[0.07, 0.46, 0.13]} />
               <meshStandardMaterial
-                color="#1A2029"
-                metalness={0.7}
-                roughness={0.28}
+                color="#171B21"
+                metalness={0.5}
+                roughness={0.45}
               />
             </mesh>
-            <mesh position={[0.02, 0, z > 0 ? -0.08 : 0.08]}>
-              <boxGeometry args={[0.03, 0.04, 0.18]} />
-              <meshStandardMaterial
-                color="#11161D"
-                metalness={0.8}
-                roughness={0.3}
-              />
+            <mesh position={[0.04, 0.14, z > 0 ? -0.1 : 0.1]}>
+              <boxGeometry args={[0.03, 0.03, 0.22]} />
+              <meshStandardMaterial color="#11151B" roughness={0.5} />
+            </mesh>
+            <mesh position={[0.04, -0.14, z > 0 ? -0.1 : 0.1]}>
+              <boxGeometry args={[0.03, 0.03, 0.22]} />
+              <meshStandardMaterial color="#11151B" roughness={0.5} />
             </mesh>
           </group>
         ))}
-
-        {/* Vertical Chrome Exhaust Stack */}
-        <mesh position={[0.88, 0.45, -0.82]} castShadow>
-          <cylinderGeometry args={[0.055, 0.055, 2.0, 16]} />
-          <meshStandardMaterial
-            color="#D8E0E8"
-            metalness={0.95}
-            roughness={0.14}
-          />
+        {/* Top Kerb Mirror */}
+        <mesh position={[-0.36, 0.86, 1.06]} rotation={[0.2, 0.3, 0]}>
+          <boxGeometry args={[0.2, 0.08, 0.12]} />
+          <meshStandardMaterial color="#171B21" roughness={0.45} />
         </mesh>
       </group>
 
-      {/* Brushed Industrial Steel Cargo Container */}
-      <group position={[1.05, 1.98, 0]}>
-        <mesh castShadow receiveShadow>
-          <boxGeometry args={[4.5, 2.42, 2.02]} />
-          <meshPhysicalMaterial
-            color="#B8C2CC"
+      {/* Open-Body Corrugated Orange Cargo Bed + Overhead Tubular Cage */}
+      <group position={[1.18, 0.76, 0]}>
+        {/* Cargo Deck Floor */}
+        <mesh position={[0, 0.04, 0]} castShadow receiveShadow>
+          <boxGeometry args={[4.56, 0.08, 2.04]} />
+          <meshStandardMaterial
+            color="#1F242C"
             metalness={0.55}
-            roughness={0.38}
-            clearcoat={0.3}
+            roughness={0.65}
           />
         </mesh>
 
-        {/* Corrugated Vertical Steel Ribs */}
-        {ribPositions.map((x, idx) => (
-          <mesh key={idx} position={[x, 0, 0]} castShadow>
-            <boxGeometry args={[0.08, 2.26, 2.06]} />
-            <meshStandardMaterial
-              color="#9AA6B4"
-              metalness={0.62}
+        {/* Left & Right Corrugated Side Walls */}
+        {[-0.99, 0.99].map((z, idx) => (
+          <mesh key={idx} position={[0, 0.72, z]} castShadow receiveShadow>
+            <boxGeometry args={[4.56, 1.32, 0.07]} />
+            <meshPhysicalMaterial
+              color={TRUCK_ORANGE}
+              metalness={0.18}
               roughness={0.34}
+              clearcoat={0.45}
             />
           </mesh>
         ))}
 
-        {/* Top & Bottom Structural Container Rails */}
-        <mesh position={[0, 1.2, 0]}>
-          <boxGeometry args={[4.54, 0.1, 2.08]} />
-          <meshStandardMaterial
-            color="#1F2937"
-            metalness={0.7}
-            roughness={0.35}
+        {/* Front Bulkhead Wall & Rear Tailgate Wall */}
+        <mesh position={[-2.25, 0.72, 0]} castShadow receiveShadow>
+          <boxGeometry args={[0.07, 1.32, 2.04]} />
+          <meshPhysicalMaterial
+            color={TRUCK_ORANGE}
+            metalness={0.18}
+            roughness={0.34}
+            clearcoat={0.45}
           />
         </mesh>
-        <mesh position={[0, -1.2, 0]}>
-          <boxGeometry args={[4.54, 0.12, 2.08]} />
-          <meshStandardMaterial
-            color="#1F2937"
-            metalness={0.7}
-            roughness={0.35}
-          />
-        </mesh>
-
-        {/* Signature Saffron Orange Brand Stripe */}
-        <mesh position={[0, -0.58, 0]}>
-          <boxGeometry args={[4.52, 0.24, 2.075]} />
-          <meshStandardMaterial
-            color="#F29A38"
-            metalness={0.2}
-            roughness={0.3}
+        <mesh position={[2.25, 0.72, 0]} castShadow receiveShadow>
+          <boxGeometry args={[0.07, 1.32, 2.04]} />
+          <meshPhysicalMaterial
+            color={TRUCK_ORANGE}
+            metalness={0.18}
+            roughness={0.34}
+            clearcoat={0.45}
           />
         </mesh>
 
-        {/* Rear Container Locking Bars */}
-        {[-0.36, 0.36].map((z, idx) => (
-          <mesh key={idx} position={[2.27, 0, z]}>
-            <cylinderGeometry args={[0.025, 0.025, 2.15, 10]} />
+        {/* Vertical External Side Ribs */}
+        {ribPositions.map((x, idx) => (
+          <group key={idx}>
+            {[-1.03, 1.03].map((z, sIdx) => (
+              <mesh key={sIdx} position={[x, 0.72, z]} castShadow>
+                <boxGeometry args={[0.07, 1.34, 0.04]} />
+                <meshStandardMaterial
+                  color="#C9481A"
+                  metalness={0.25}
+                  roughness={0.4}
+                />
+              </mesh>
+            ))}
+          </group>
+        ))}
+
+        {/* Yellow Reflective Safety Tape Along Side Walls */}
+        {[-1.055, 1.055].map((z, idx) => (
+          <mesh key={idx} position={[0, 0.24, z]}>
+            <boxGeometry args={[4.48, 0.055, 0.015]} />
             <meshStandardMaterial
-              color="#E2E8F0"
-              metalness={0.92}
-              roughness={0.18}
+              color="#FACC15"
+              emissive="#EAB308"
+              emissiveIntensity={0.25}
+              roughness={0.3}
             />
           </mesh>
         ))}
 
-        {/* Rear Brake / Tail Lights */}
-        {[-0.82, 0.82].map((z, idx) => (
-          <mesh key={idx} position={[2.27, -1.22, z]}>
-            <boxGeometry args={[0.05, 0.12, 0.28]} />
+        {/* Overhead Tubular Steel Tarpaulin / Rope Rack */}
+        <group position={[0, 1.38, 0]}>
+          {/* Vertical Support Posts */}
+          {rackPostPositions.map((x, idx) => (
+            <group key={idx}>
+              {[-0.99, 0.99].map((z, sIdx) => (
+                <mesh key={sIdx} position={[x, 0.56, z]} castShadow>
+                  <boxGeometry args={[0.055, 1.12, 0.055]} />
+                  <meshStandardMaterial
+                    color={TRUCK_ORANGE}
+                    metalness={0.3}
+                    roughness={0.35}
+                  />
+                </mesh>
+              ))}
+              {/* Peaked Roof Crossbar */}
+              <mesh position={[x, 1.12, 0]} castShadow>
+                <boxGeometry args={[0.05, 0.05, 2.02]} />
+                <meshStandardMaterial
+                  color={TRUCK_ORANGE}
+                  metalness={0.3}
+                  roughness={0.35}
+                />
+              </mesh>
+            </group>
+          ))}
+
+          {/* Top & Mid Longitudinal Side Rails */}
+          {[-0.99, 0.99].map((z, idx) => (
+            <group key={idx}>
+              <mesh position={[0, 1.12, z]} castShadow>
+                <boxGeometry args={[4.54, 0.055, 0.055]} />
+                <meshStandardMaterial
+                  color={TRUCK_ORANGE}
+                  metalness={0.3}
+                  roughness={0.35}
+                />
+              </mesh>
+              <mesh position={[0, 0.56, z]} castShadow>
+                <boxGeometry args={[4.54, 0.04, 0.04]} />
+                <meshStandardMaterial
+                  color={TRUCK_ORANGE}
+                  metalness={0.3}
+                  roughness={0.35}
+                />
+              </mesh>
+            </group>
+          ))}
+
+          {/* Center Spine Ridge Bar */}
+          <mesh position={[0, 1.15, 0]} castShadow>
+            <boxGeometry args={[4.54, 0.05, 0.05]} />
+            <meshStandardMaterial
+              color={TRUCK_ORANGE}
+              metalness={0.3}
+              roughness={0.35}
+            />
+          </mesh>
+        </group>
+
+        {/* Rear Taillights */}
+        {[-0.78, 0.78].map((z, idx) => (
+          <mesh key={idx} position={[2.29, -0.14, z]}>
+            <boxGeometry args={[0.05, 0.12, 0.3]} />
             <meshStandardMaterial
               color="#EF4444"
               emissive="#DC2626"
@@ -536,13 +618,11 @@ function RealisticCargoTruck() {
         ))}
       </group>
 
-      {/* 10-Wheeler Heavy Axle Configuration */}
-      <WheelAssembly position={[-2.18, 0.46, 0.92]} />
-      <WheelAssembly position={[-2.18, 0.46, -0.92]} />
-      <WheelAssembly position={[1.18, 0.46, 0.98]} isDual />
-      <WheelAssembly position={[1.18, 0.46, -0.98]} isDual />
-      <WheelAssembly position={[2.22, 0.46, 0.98]} isDual />
-      <WheelAssembly position={[2.22, 0.46, -0.98]} isDual />
+      {/* 6-Wheeler Axle Configuration (Front Steer + Rear Dual Drive) */}
+      <WheelAssembly position={[-2.05, 0.48, 0.92]} />
+      <WheelAssembly position={[-2.05, 0.48, -0.92]} />
+      <WheelAssembly position={[2.05, 0.48, 0.98]} isDual />
+      <WheelAssembly position={[2.05, 0.48, -0.98]} isDual />
     </group>
   );
 }
@@ -555,7 +635,7 @@ export default function TruckScene() {
       <Canvas
         shadows
         dpr={[1, 2]}
-        camera={{ position: [-5.8, 2.45, 6.4], fov: 36 }}
+        camera={{ position: [-5.6, 2.35, 6.2], fov: 36 }}
         gl={{
           antialias: true,
           toneMapping: THREE.ACESFilmicToneMapping,
@@ -567,7 +647,7 @@ export default function TruckScene() {
 
         <DuskSkyDome />
 
-        <ambientLight intensity={0.45} />
+        <ambientLight intensity={0.48} />
         <hemisphereLight args={["#94A3B8", "#1F242B", 0.55]} />
         <directionalLight
           position={[8, 10, 7]}
@@ -583,7 +663,6 @@ export default function TruckScene() {
           color="#F29A38"
         />
 
-        {/* Procedural Studio + Dusk Highway Reflections */}
         <Environment resolution={256} frames={1}>
           <Lightformer
             form="rect"
@@ -612,7 +691,7 @@ export default function TruckScene() {
         </Environment>
 
         <HighwayEnvironment />
-        <RealisticCargoTruck />
+        <RealisticOpenBodyTruck />
 
         <ContactShadows
           position={[0, 0.002, 0]}
