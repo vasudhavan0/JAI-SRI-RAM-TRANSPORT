@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useCallback, useRef, useState } from "react";
 import { ArrowDownRight, ChevronDown } from "lucide-react";
 import { ScrollVideoCanvas } from "@/components/animations/ScrollVideoCanvas";
@@ -23,12 +24,25 @@ export function HeroSection() {
       ref={sectionRef}
       className="relative flex min-h-screen w-full items-center overflow-hidden bg-bg-primary pt-16"
     >
-      {/* Scroll-controlled 39-frame WebP sequence from /public/frames */}
+      {/* Primary Hero Image + Scroll-controlled 39-frame WebP sequence */}
       <div className="absolute inset-0 z-0">
-        <ScrollVideoCanvas
-          triggerRef={sectionRef}
-          onProgressChange={handleProgress}
+        <Image
+          src="/images/hero image.webp"
+          alt="JAI SRI RAM TRANSPORT commercial fleet"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-center"
         />
+        <div
+          className="absolute inset-0 transition-opacity duration-200"
+          style={{ opacity: Math.min(1, scrollProgress / 0.06) }}
+        >
+          <ScrollVideoCanvas
+            triggerRef={sectionRef}
+            onProgressChange={handleProgress}
+          />
+        </div>
         <div
           aria-hidden="true"
           className="absolute inset-0 bg-gradient-to-r from-bg-primary/92 via-bg-primary/70 to-bg-primary/35"
