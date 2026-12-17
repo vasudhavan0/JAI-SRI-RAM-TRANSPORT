@@ -44,6 +44,11 @@ export const metadata: Metadata = {
     "commercial fleet Tamil Nadu",
   ],
   authors: [{ name: "JAI SRI RAM TRANSPORT" }],
+  icons: {
+    icon: "/images/logo.webp",
+    shortcut: "/images/logo.webp",
+    apple: "/images/logo.webp",
+  },
   openGraph: {
     type: "website",
     locale: "en_IN",

@@ -20,7 +20,7 @@ export function AboutSection() {
             description={t.about.description}
           />
         </ScrollReveal>
-
+ 
         <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {t.about.highlights.map((item, idx) => (
             <ScrollReveal key={item.value} delay={idx * 0.08}>

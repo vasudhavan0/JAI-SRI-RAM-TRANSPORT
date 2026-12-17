@@ -20,8 +20,7 @@ export function SectionHeading({
       className={cn(
         "max-w-3xl",
         align === "center" && "mx-auto text-center",
-        className
-      )}
+        className      )}
     >
       <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">
         {eyebrow}

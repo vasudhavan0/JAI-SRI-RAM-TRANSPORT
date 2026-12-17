@@ -11,13 +11,14 @@ interface ScrollRevealProps {
 }
 
 /**
- * Scroll-triggered entrance animation that respects prefers-reduced-motion.
+ * Scroll-triggered fade-in animation that respects prefers-reduced-motion
+ * and calculates positions after pinned hero ScrollTriggers (refreshPriority: -1).
  */
 export function ScrollReveal({
   children,
   className = "",
   delay = 0,
-  y = 28,
+  y = 24,
 }: ScrollRevealProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
 
@@ -26,19 +27,25 @@ export function ScrollReveal({
       const el = containerRef.current;
       if (!el || reducedMotion) return;
 
-      gsap.from(el, {
-        y,
-        opacity: 0,
-        duration: 0.75,
-        delay,
-        ease: "power3.out",
-        clearProps: "transform,opacity",
-        scrollTrigger: {
-          trigger: el,
-          start: "top 86%",
-          once: true,
-        },
-      });
+      gsap.fromTo(
+        el,
+        { y, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.85,
+          delay,
+          ease: "power2.out",
+          clearProps: "transform,opacity",
+          scrollTrigger: {
+            trigger: el,
+            start: "top 88%",
+            once: true,
+            refreshPriority: -1,
+            invalidateOnRefresh: true,
+          },
+        }
+      );
     },
     { scope: containerRef, deps: [delay, y] }
   );

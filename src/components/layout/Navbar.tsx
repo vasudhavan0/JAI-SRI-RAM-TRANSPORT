@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import { useLocale } from "@/components/providers/LocaleProvider";
@@ -25,41 +26,14 @@ export function Navbar() {
           href="#"
           className="inline-flex items-center gap-2.5 font-heading text-xs font-bold uppercase tracking-[0.16em] text-text-primary sm:text-sm"
         >
-          <svg
-            width="28"
-            height="28"
-            viewBox="0 0 32 32"
-            fill="none"
-            aria-hidden="true"
-            className="shrink-0"
-          >
-            <rect
-              x="1"
-              y="1"
-              width="30"
-              height="30"
-              rx="7"
-              fill="#141B24"
-              stroke="#F29A38"
-              strokeWidth="1.5"
-            />
-            <path
-              d="M6 20H21V11H6V20Z"
-              fill="#1A232E"
-              stroke="#FFFFFF"
-              strokeWidth="1.5"
-              strokeLinejoin="round"
-            />
-            <path
-              d="M21 14H25.2L27 17.2V20H21V14Z"
-              fill="#F29A38"
-              stroke="#F29A38"
-              strokeWidth="1.2"
-              strokeLinejoin="round"
-            />
-            <circle cx="10.5" cy="22" r="2.2" fill="#F29A38" />
-            <circle cx="23.5" cy="22" r="2.2" fill="#F29A38" />
-          </svg>
+          <Image
+            src="/images/logo.webp"
+            alt="JAI SRI RAM TRANSPORT logo"
+            width={36}
+            height={36}
+            priority
+            className="h-9 w-9 shrink-0 rounded-full object-cover ring-1 ring-accent/60"
+          />
           <span>{t.brandName}</span>
         </a>
 
