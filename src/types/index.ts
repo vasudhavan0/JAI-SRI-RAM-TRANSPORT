@@ -55,11 +55,6 @@ export interface LocaleDictionary {
     readonly primaryCta: string;
     readonly secondaryCta: string;
     readonly scrollHint: string;
-    readonly milestones: readonly {
-      readonly step: string;
-      readonly title: string;
-      readonly subtitle: string;
-    }[];
   };
   readonly about: {
     readonly eyebrow: string;

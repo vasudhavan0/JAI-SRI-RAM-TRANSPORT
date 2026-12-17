@@ -24,23 +24,6 @@ export const en: LocaleDictionary = {
     primaryCta: "Request Transport",
     secondaryCta: "Explore Services",
     scrollHint: "Scroll to experience",
-    milestones: [
-      {
-        step: "01",
-        title: "~30 Years on the Road",
-        subtitle: "Decades of proven commercial goods movement from Chennai.",
-      },
-      {
-        step: "02",
-        title: "Chennai to All of Tamil Nadu",
-        subtitle: "Connecting industrial estates, factories, and storage hubs.",
-      },
-      {
-        step: "03",
-        title: "Dedicated Factory & Warehouse Dispatch",
-        subtitle: "Reliable scheduled and contract road freight execution.",
-      },
-    ],
   },
   about: {
     eyebrow: "Three Decades on the Road",

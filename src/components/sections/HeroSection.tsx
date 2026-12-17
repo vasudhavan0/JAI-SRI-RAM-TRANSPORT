@@ -5,18 +5,14 @@ import { useCallback, useRef, useState } from "react";
 import { ArrowDownRight, ChevronDown } from "lucide-react";
 import { ScrollVideoCanvas } from "@/components/animations/ScrollVideoCanvas";
 import { useLocale } from "@/components/providers/LocaleProvider";
-import { cn } from "@/lib/utils";
 
 export function HeroSection() {
   const sectionRef = useRef<HTMLElement | null>(null);
   const { t } = useLocale();
-  const [activeStep, setActiveStep] = useState(0);
   const [scrollProgress, setScrollProgress] = useState(0);
 
   const handleProgress = useCallback((progress: number) => {
     setScrollProgress(progress);
-    const nextStep = progress < 0.34 ? 0 : progress < 0.68 ? 1 : 2;
-    setActiveStep((prev) => (prev === nextStep ? prev : nextStep));
   }, []);
 
   return (
@@ -53,8 +49,8 @@ export function HeroSection() {
         />
       </div>
 
-      <div className="relative z-10 mx-auto grid w-full max-w-7xl gap-10 px-4 py-20 sm:px-6 lg:grid-cols-12 lg:items-end lg:px-10">
-        <div className="lg:col-span-8">
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-20 sm:px-6 lg:px-10">
+        <div className="max-w-3xl">
           <div className="inline-flex items-center gap-2.5 rounded-full border border-accent/35 bg-bg-card/85 px-4 py-1.5 backdrop-blur-sm">
             <span
               className="h-2 w-2 rounded-full bg-accent"
@@ -96,44 +92,6 @@ export function HeroSection() {
             >
               {t.hero.secondaryCta}
             </a>
-          </div>
-        </div>
-
-        {/* Scroll Story Callouts synced to 39-frame sequence */}
-        <div className="hidden lg:col-span-4 lg:block">
-          <div className="rounded-2xl border border-border-subtle bg-bg-card/80 p-5 backdrop-blur-md">
-            <div className="space-y-4">
-              {t.hero.milestones.map((milestone, idx) => {
-                const isActive = idx === activeStep;
-                return (
-                  <div
-                    key={milestone.step}
-                    className={cn(
-                      "border-l-2 pl-4 transition-all duration-300",
-                      isActive
-                        ? "border-accent opacity-100"
-                        : "border-border-subtle opacity-45"
-                    )}
-                  >
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-accent">
-                      {milestone.step}
-                    </p>
-                    <p className="mt-0.5 font-heading text-sm font-semibold text-text-primary">
-                      {milestone.title}
-                    </p>
-                    <p className="mt-1 text-xs leading-relaxed text-text-secondary">
-                      {milestone.subtitle}
-                    </p>
-                  </div>
-                );
-              })}
-            </div>
-            <div className="mt-5 h-1 w-full overflow-hidden rounded-full bg-bg-secondary">
-              <div
-                className="h-full bg-accent transition-[width] duration-75"
-                style={{ width: `${Math.max(8, Math.round(scrollProgress * 100))}%` }}
-              />
-            </div>
           </div>
         </div>
       </div>
