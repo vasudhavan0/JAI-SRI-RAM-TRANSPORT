@@ -28,7 +28,7 @@ export function WhyChooseSection() {
               <motion.div
                 whileHover={reduceMotion ? undefined : { y: -5 }}
                 transition={{ duration: 0.2 }}
-                className="group h-full rounded-2xl border border-slate-200 bg-white p-6 shadow-xs transition-colors hover:border-accent/70"
+                className="glass-hover-card group h-full rounded-2xl border border-slate-200 bg-white/95 p-6 shadow-xs hover:border-accent/70"
               >
                 <ShieldCheck
                   className="h-6 w-6 text-accent transition-transform duration-200 group-hover:scale-110"

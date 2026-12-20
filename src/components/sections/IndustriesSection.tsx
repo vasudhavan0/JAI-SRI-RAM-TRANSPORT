@@ -31,7 +31,7 @@ export function IndustriesSection() {
               <motion.div
                 whileHover={reduceMotion ? undefined : { y: -5 }}
                 transition={{ duration: 0.2 }}
-                className="group flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-xs transition-colors hover:border-accent/70"
+                className="glass-hover-card group flex h-full flex-col rounded-2xl border border-slate-200 bg-white/95 p-6 shadow-xs hover:border-accent/70"
               >
                 <Building2
                   className="h-5 w-5 text-accent transition-transform duration-200 group-hover:scale-110"

@@ -23,7 +23,7 @@ export function ContractSection() {
         <div className="mt-12 grid gap-6 md:grid-cols-3">
           {t.contracts.plans.map((plan, idx) => (
             <ScrollReveal key={plan.title} delay={idx * 0.08}>
-              <div className="flex h-full flex-col justify-between rounded-2xl border border-slate-200 bg-[#F5F6F7] p-6 sm:p-7">
+              <div className="glass-hover-card flex h-full flex-col justify-between rounded-2xl border border-slate-200 bg-[#F5F6F7]/90 p-6 sm:p-7 hover:border-accent/60">
                 <div>
                   <CalendarClock
                     className="h-6 w-6 text-accent"

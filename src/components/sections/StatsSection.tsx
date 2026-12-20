@@ -74,7 +74,7 @@ export function StatsSection() {
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {t.stats.items.map((item, idx) => (
             <ScrollReveal key={item.label} delay={idx * 0.08}>
-              <div className="h-full rounded-2xl border border-slate-200 bg-white p-6 shadow-xs transition-colors hover:border-accent/60">
+              <div className="glass-hover-card h-full rounded-2xl border border-slate-200 bg-white/95 p-6 shadow-xs hover:border-accent/60">
                 {typeof item.numericTarget === "number" ? (
                   <CountUpValue
                     target={item.numericTarget}

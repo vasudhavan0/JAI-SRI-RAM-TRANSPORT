@@ -59,7 +59,7 @@ export function ServicesSection() {
                 <motion.article
                   whileHover={reduceMotion ? undefined : { y: -4 }}
                   transition={{ duration: 0.2 }}
-                  className="flex h-full flex-col justify-between rounded-2xl border border-white/10 bg-[#222B35] p-6 transition-colors hover:border-accent/60"
+                  className="glass-hover-card flex h-full flex-col justify-between rounded-2xl border border-white/10 bg-[#222B35]/90 p-6 hover:border-accent/60"
                 >
                   <div>
                     <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-accent/35 bg-[#101820] text-accent">

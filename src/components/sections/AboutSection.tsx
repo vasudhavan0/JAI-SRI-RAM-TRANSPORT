@@ -15,7 +15,7 @@ export function AboutSection() {
     >
       <div className="mx-auto grid max-w-7xl items-start gap-10 lg:grid-cols-12">
         <div className="lg:col-span-7">
-          <ScrollReveal>
+          <ScrollReveal variant="fadeInRight">
             <SectionHeading
               tone="light"
               eyebrow={t.intro.eyebrow}
@@ -30,8 +30,8 @@ export function AboutSection() {
         </div>
 
         <div className="lg:col-span-5">
-          <ScrollReveal delay={0.1}>
-            <div className="rounded-2xl border border-slate-200 bg-[#F5F6F7] p-6 sm:p-8">
+          <ScrollReveal variant="fadeInRight" delay={0.12}>
+            <div className="glass-hover-card rounded-2xl border border-slate-200 bg-[#F5F6F7]/90 p-6 sm:p-8 hover:border-accent/60">
               <ul className="space-y-4">
                 {t.intro.points.map((point) => (
                   <li key={point} className="flex items-start gap-3">

@@ -32,7 +32,7 @@ export function FaqSection() {
             return (
               <div
                 key={item.question}
-                className="overflow-hidden rounded-xl border border-slate-200 bg-white"
+                className="glass-hover-card overflow-hidden rounded-xl border border-slate-200 bg-white/95 hover:border-accent/50"
               >
                 <button
                   type="button"

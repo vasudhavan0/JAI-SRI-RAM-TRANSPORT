@@ -53,7 +53,7 @@ export function FleetSection() {
                 <motion.article
                   whileHover={reduceMotion ? undefined : { y: -6, scale: 1.01 }}
                   transition={{ duration: 0.22, ease: "easeOut" }}
-                  className="group flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#101820] shadow-lg transition-colors hover:border-accent"
+                  className="glass-hover-card group flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#101820]/95 shadow-lg hover:border-accent"
                 >
                   <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#080B0E]">
                     <Image
@@ -133,7 +133,7 @@ export function FleetSection() {
           <motion.div
             whileHover={reduceMotion ? undefined : { y: -3 }}
             transition={{ duration: 0.2 }}
-            className="mt-8 rounded-2xl border border-accent/35 bg-[#101820] p-6 sm:p-8"
+            className="glass-hover-card mt-8 rounded-2xl border border-accent/35 bg-[#101820]/95 p-6 sm:p-8 hover:border-accent"
           >
             <div className="grid items-center gap-6 lg:grid-cols-12">
               <div className="lg:col-span-8">

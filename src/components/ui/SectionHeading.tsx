@@ -23,8 +23,9 @@ export function SectionHeading({
   const isLight = tone === "light";
   const reduceMotion = useReducedMotion();
 
-  const initialProps = reduceMotion ? false : { opacity: 0, y: 16 };
-  const animateProps = { opacity: 1, y: 0 };
+  const fadeInRightInitial = reduceMotion ? false : { opacity: 0, x: 36 };
+  const fadeInUpInitial = reduceMotion ? false : { opacity: 0, y: 16 };
+  const visibleState = { opacity: 1, x: 0, y: 0 };
 
   return (
     <div
@@ -35,10 +36,10 @@ export function SectionHeading({
       )}
     >
       <motion.p
-        initial={initialProps}
-        whileInView={animateProps}
-        viewport={{ once: true, amount: 0.4 }}
-        transition={{ duration: 0.45, ease: "easeOut" }}
+        initial={fadeInRightInitial}
+        whileInView={visibleState}
+        viewport={{ once: true, amount: 0.35 }}
+        transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
         className={cn(
           "text-xs font-bold uppercase tracking-[0.2em]",
           isLight ? "text-[#D95512]" : "text-accent"
@@ -47,10 +48,10 @@ export function SectionHeading({
         {eyebrow}
       </motion.p>
       <motion.h2
-        initial={initialProps}
-        whileInView={animateProps}
-        viewport={{ once: true, amount: 0.4 }}
-        transition={{ duration: 0.55, delay: 0.08, ease: "easeOut" }}
+        initial={fadeInRightInitial}
+        whileInView={visibleState}
+        viewport={{ once: true, amount: 0.35 }}
+        transition={{ duration: 0.6, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
         className={cn(
           "mt-3 font-heading text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl",
           isLight ? "text-[#101820]" : "text-white"
@@ -60,9 +61,9 @@ export function SectionHeading({
       </motion.h2>
       {description ? (
         <motion.p
-          initial={initialProps}
-          whileInView={animateProps}
-          viewport={{ once: true, amount: 0.4 }}
+          initial={fadeInUpInitial}
+          whileInView={visibleState}
+          viewport={{ once: true, amount: 0.35 }}
           transition={{ duration: 0.55, delay: 0.16, ease: "easeOut" }}
           className={cn(
             "mt-4 text-sm leading-relaxed sm:text-base",

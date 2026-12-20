@@ -22,7 +22,7 @@ export function ProcessSection() {
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {t.process.steps.map((step, idx) => (
             <ScrollReveal key={step.step} delay={idx * 0.08}>
-              <div className="relative h-full rounded-2xl border border-slate-200 bg-[#F5F6F7] p-6">
+              <div className="glass-hover-card relative h-full rounded-2xl border border-slate-200 bg-[#F5F6F7]/90 p-6 hover:border-accent/60">
                 <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-[#101820] font-heading text-sm font-bold text-accent">
                   {step.step}
                 </span>

@@ -24,8 +24,8 @@ export function WarehouseSection() {
         </ScrollReveal>
 
         <div className="mt-12 grid gap-8 lg:grid-cols-12">
-          <ScrollReveal className="lg:col-span-7">
-            <div className="h-full rounded-2xl border border-slate-200 bg-[#F5F6F7] p-6 sm:p-8">
+          <ScrollReveal variant="fadeInRight" className="lg:col-span-7">
+            <div className="glass-hover-card h-full rounded-2xl border border-slate-200 bg-[#F5F6F7]/90 p-6 sm:p-8 hover:border-accent/60">
               <div className="flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.16em] text-[#D95512]">
                 <Boxes className="h-4 w-4" aria-hidden="true" />
                 <span>{t.warehouse.capabilitiesTitle}</span>
@@ -57,8 +57,8 @@ export function WarehouseSection() {
             </div>
           </ScrollReveal>
 
-          <ScrollReveal delay={0.1} className="lg:col-span-5">
-            <div className="h-full rounded-2xl border border-[#101820]/10 bg-[#101820] p-6 text-white sm:p-8">
+          <ScrollReveal variant="fadeInRight" delay={0.12} className="lg:col-span-5">
+            <div className="glass-hover-card h-full rounded-2xl border border-[#101820]/10 bg-[#101820]/95 p-6 text-white sm:p-8 hover:border-accent/50">
               <div className="flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.16em] text-accent">
                 <Building className="h-4 w-4" aria-hidden="true" />
                 <span>{t.warehouse.targetsTitle}</span>

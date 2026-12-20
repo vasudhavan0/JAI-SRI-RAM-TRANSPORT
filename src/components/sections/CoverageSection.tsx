@@ -129,8 +129,8 @@ export function CoverageSection() {
               />
             </ScrollReveal>
 
-            <ScrollReveal delay={0.1}>
-              <div className="mt-8 rounded-2xl border border-white/10 bg-[#222B35] p-6">
+            <ScrollReveal variant="fadeInRight" delay={0.1}>
+              <div className="glass-hover-card mt-8 rounded-2xl border border-white/10 bg-[#222B35]/90 p-6 hover:border-accent/50">
                 <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-accent">
                   <MapPin className="h-4 w-4" aria-hidden="true" />
                   <span>{t.coverage.hubsTitle}</span>
@@ -151,7 +151,7 @@ export function CoverageSection() {
 
           <div className="lg:col-span-6">
             <ScrollReveal delay={0.12}>
-              <div className="rounded-2xl border border-white/10 bg-[#222B35] p-4 sm:p-6">
+              <div className="glass-hover-card rounded-2xl border border-white/10 bg-[#222B35]/90 p-4 sm:p-6 hover:border-accent/50">
                 <svg
                   viewBox="0 0 430 330"
                   className="h-auto w-full"

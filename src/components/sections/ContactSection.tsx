@@ -113,7 +113,7 @@ export function ContactSection() {
             <form
               onSubmit={handleSubmit}
               noValidate
-              className="rounded-2xl border border-white/10 bg-[#101820] p-6 sm:p-8"
+              className="glass-hover-card rounded-2xl border border-white/10 bg-[#101820]/95 p-6 sm:p-8 hover:border-accent/45"
             >
               <h3 className="font-heading text-xl font-bold text-white">
                 {t.contact.form.title}
@@ -361,7 +361,7 @@ export function ContactSection() {
           {/* Direct Contact Details */}
           <div className="flex flex-col gap-5 lg:col-span-4">
             <ScrollReveal delay={0.08}>
-              <div className="rounded-2xl border border-white/10 bg-[#101820] p-6">
+              <div className="glass-hover-card rounded-2xl border border-white/10 bg-[#101820]/95 p-6 hover:border-accent/50">
                 <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-accent">
                   <Phone className="h-4 w-4" aria-hidden="true" />
                   <span>{t.contact.phoneTitle}</span>
@@ -408,7 +408,7 @@ export function ContactSection() {
             </ScrollReveal>
 
             <ScrollReveal delay={0.14}>
-              <div className="rounded-2xl border border-white/10 bg-[#101820] p-6">
+              <div className="glass-hover-card rounded-2xl border border-white/10 bg-[#101820]/95 p-6 hover:border-accent/50">
                 <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-accent">
                   <Mail className="h-4 w-4" aria-hidden="true" />
                   <span>{t.contact.emailTitle}</span>
@@ -423,7 +423,7 @@ export function ContactSection() {
             </ScrollReveal>
 
             <ScrollReveal delay={0.2}>
-              <div className="rounded-2xl border border-white/10 bg-[#101820] p-6">
+              <div className="glass-hover-card rounded-2xl border border-white/10 bg-[#101820]/95 p-6 hover:border-accent/50">
                 <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-accent">
                   <MapPin className="h-4 w-4" aria-hidden="true" />
                   <span>{t.contact.locationTitle}</span>

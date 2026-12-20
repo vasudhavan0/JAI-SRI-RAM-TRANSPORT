@@ -12,6 +12,7 @@ export function Navbar() {
   const { t } = useLocale();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeId, setActiveId] = useState<string>("home");
+  const [isFloating, setIsFloating] = useState(false);
 
   useEffect(() => {
     const sectionIds = NAV_ITEMS.map((item) => item.id);
@@ -36,8 +37,30 @@ export function Navbar() {
     return () => observer.disconnect();
   }, []);
 
+  // Float the header into a glass pill after scrolling past the hero section
+  useEffect(() => {
+    const heroEl = document.getElementById("home");
+    if (!heroEl) return;
+
+    const handleScroll = () => {
+      const rect = heroEl.getBoundingClientRect();
+      setIsFloating(rect.bottom <= 96);
+    };
+
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
   return (
-    <header className="sticky top-0 z-50 border-b border-white/10 bg-[#101820]/95 backdrop-blur-md">
+    <header
+      className={cn(
+        "z-50 transition-all duration-300",
+        isFloating
+          ? "fixed inset-x-3 top-3 mx-auto max-w-7xl rounded-2xl border border-white/20 bg-[#101820]/75 shadow-2xl shadow-black/45 backdrop-blur-xl sm:inset-x-6"
+          : "sticky top-0 w-full border-b border-white/10 bg-[#101820]/95 backdrop-blur-md"
+      )}
+    >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <a
           href="#home"
@@ -106,7 +129,12 @@ export function Navbar() {
       </div>
 
       {mobileOpen ? (
-        <div className="border-t border-white/10 bg-[#101820] px-4 py-4 xl:hidden">
+        <div
+          className={cn(
+            "border-t border-white/10 bg-[#101820]/95 px-4 py-4 backdrop-blur-xl xl:hidden",
+            isFloating && "rounded-b-2xl"
+          )}
+        >
           <nav aria-label="Mobile navigation" className="grid gap-1.5">
             {NAV_ITEMS.map((item) => {
               const isActive = activeId === item.id;
