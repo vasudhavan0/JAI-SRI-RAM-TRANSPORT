@@ -253,14 +253,14 @@ export const en: LocaleDictionary = {
     ],
   },
   fleet: {
-    eyebrow: "Fleet & Vehicle Capabilities",
-    title: "Available Commercial Vehicle Categories",
+    eyebrow: "All-Type Fleet Solutions",
+    title: "All Types of Commercial Fleet Vehicles Arranged for Your Cargo",
     description:
-      "Practical, well-maintained commercial vehicles suited for factory dispatches, warehouse transfers, and agile urban-to-highway deliveries.",
+      "From agile pickups to 17 FT open and closed trucks—and any specialized commercial vehicle your shipment requires—JAI SRI RAM TRANSPORT arranges the right fleet for every industrial, factory, and warehouse requirement.",
     configLabel: "Configuration",
     cargoLabel: "Suitable Cargo",
-    dimensionLabel: "Vehicle Length",
-    enquiryBtn: "Check Availability",
+    dimensionLabel: "Vehicle Capability",
+    enquiryBtn: "Enquire Availability",
     vehicles: [
       {
         id: "eicher-17ft-open",

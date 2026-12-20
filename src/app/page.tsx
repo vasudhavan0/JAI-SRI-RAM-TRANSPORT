@@ -13,11 +13,13 @@ import { ServicesSection } from "@/components/sections/ServicesSection";
 import { StatsSection } from "@/components/sections/StatsSection";
 import { WarehouseSection } from "@/components/sections/WarehouseSection";
 import { WhyChooseSection } from "@/components/sections/WhyChooseSection";
+import { ScrollProgressBar } from "@/components/ui/ScrollProgressBar";
 import { WhatsAppFloat } from "@/components/ui/WhatsAppFloat";
 
 export default function HomePage() {
   return (
     <>
+      <ScrollProgressBar />
       <Navbar />
       <main className="flex-1">
         <HeroSection />

@@ -283,6 +283,9 @@ export function ContactSection() {
                         {v.name}
                       </option>
                     ))}
+                    <option value="All Types / Custom Fleet Requirement">
+                      All Types / Custom Fleet Requirement
+                    </option>
                   </select>
                 </div>
 

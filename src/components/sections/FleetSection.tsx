@@ -2,11 +2,20 @@
 
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, Ruler, Truck } from "lucide-react";
+import { ArrowRight, CheckCircle2, Ruler, Truck } from "lucide-react";
 import { ScrollReveal } from "@/components/animations/ScrollReveal";
 import { useLocale } from "@/components/providers/LocaleProvider";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { VEHICLE_SPECS } from "@/data/vehicles";
+
+const ALL_FLEET_TYPES = [
+  "Light Commercial Vehicles (LCV)",
+  "Open-Body Trucks (14 FT / 17 FT / 20 FT+)",
+  "Closed-Body Container Trucks",
+  "Customised Commercial Pickups",
+  "Heavy & Multi-Axle Cargo Vehicles",
+  "Dedicated Contract Vehicles",
+] as const;
 
 export function FleetSection() {
   const { t } = useLocale();
@@ -42,9 +51,9 @@ export function FleetSection() {
             return (
               <ScrollReveal key={vehicle.id} delay={idx * 0.08}>
                 <motion.article
-                  whileHover={reduceMotion ? undefined : { y: -4 }}
-                  transition={{ duration: 0.2 }}
-                  className="flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#101820] transition-colors hover:border-accent/60"
+                  whileHover={reduceMotion ? undefined : { y: -6, scale: 1.01 }}
+                  transition={{ duration: 0.22, ease: "easeOut" }}
+                  className="group flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#101820] shadow-lg transition-colors hover:border-accent"
                 >
                   <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#080B0E]">
                     <Image
@@ -52,7 +61,7 @@ export function FleetSection() {
                       alt={vehicle.name}
                       fill
                       sizes="(max-width: 1024px) 100vw, 33vw"
-                      className="object-cover transition-transform duration-500 hover:scale-105"
+                      className="object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                   </div>
 
@@ -64,12 +73,12 @@ export function FleetSection() {
                           {spec.lengthSpec}
                         </span>
                         <Truck
-                          className="h-4 w-4 text-slate-400"
+                          className="h-4 w-4 text-slate-400 transition-colors group-hover:text-accent"
                           aria-hidden="true"
                         />
                       </div>
 
-                      <h3 className="mt-4 font-heading text-xl font-bold text-white">
+                      <h3 className="mt-4 font-heading text-xl font-bold text-white transition-colors group-hover:text-accent">
                         {vehicle.name}
                       </h3>
 
@@ -107,7 +116,10 @@ export function FleetSection() {
                       className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-accent px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#d95512] cursor-pointer"
                     >
                       <span>{t.fleet.enquiryBtn}</span>
-                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                      <ArrowRight
+                        className="h-4 w-4 transition-transform group-hover:translate-x-1"
+                        aria-hidden="true"
+                      />
                     </button>
                   </div>
                 </motion.article>
@@ -115,6 +127,51 @@ export function FleetSection() {
             );
           })}
         </div>
+
+        {/* All-Type Fleet Capability Banner */}
+        <ScrollReveal delay={0.14}>
+          <motion.div
+            whileHover={reduceMotion ? undefined : { y: -3 }}
+            transition={{ duration: 0.2 }}
+            className="mt-8 rounded-2xl border border-accent/35 bg-[#101820] p-6 sm:p-8"
+          >
+            <div className="grid items-center gap-6 lg:grid-cols-12">
+              <div className="lg:col-span-8">
+                <p className="text-xs font-bold uppercase tracking-[0.18em] text-accent">
+                  All-Type Commercial Fleet Capability
+                </p>
+                <h3 className="mt-2 font-heading text-xl font-bold text-white sm:text-2xl">
+                  Need a Different Vehicle Size or Body Configuration? We Arrange All Fleet Types.
+                </h3>
+                <div className="mt-4 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+                  {ALL_FLEET_TYPES.map((fleetType) => (
+                    <div key={fleetType} className="flex items-center gap-2">
+                      <CheckCircle2
+                        className="h-4 w-4 shrink-0 text-accent"
+                        aria-hidden="true"
+                      />
+                      <span className="text-xs font-medium text-slate-200 sm:text-sm">
+                        {fleetType}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <div className="lg:col-span-4 lg:text-right">
+                <button
+                  type="button"
+                  onClick={() =>
+                    handleVehicleEnquiry("All Types / Custom Fleet Requirement")
+                  }
+                  className="inline-flex items-center gap-2 rounded-lg bg-accent px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#d95512] cursor-pointer"
+                >
+                  <span>Request Any Vehicle Type</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </button>
+              </div>
+            </div>
+          </motion.div>
+        </ScrollReveal>
       </div>
     </section>
   );
