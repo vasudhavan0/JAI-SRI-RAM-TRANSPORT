@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useCallback, useRef, useState } from "react";
-import { ArrowDownRight, ChevronDown } from "lucide-react";
+import { ArrowDownRight } from "lucide-react";
 import { ScrollVideoCanvas } from "@/components/animations/ScrollVideoCanvas";
 import { useLocale } from "@/components/providers/LocaleProvider";
 
@@ -94,14 +94,6 @@ export function HeroSection() {
             </a>
           </div>
         </div>
-      </div>
-
-      <div className="pointer-events-none absolute bottom-6 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-1 text-[11px] font-medium uppercase tracking-[0.18em] text-text-secondary">
-        <span>{t.hero.scrollHint}</span>
-        <ChevronDown
-          className="h-4 w-4 text-accent animate-bounce"
-          aria-hidden="true"
-        />
       </div>
     </section>
   );
