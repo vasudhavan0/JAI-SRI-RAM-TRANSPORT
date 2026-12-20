@@ -7,24 +7,105 @@ import { useLocale } from "@/components/providers/LocaleProvider";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
 const ROUTE_NODES = [
-  { id: "chennai", label: "Chennai HQ", x: 350, y: 78, primary: true },
-  { id: "ambattur", label: "Ambattur", x: 312, y: 58, primary: false },
-  { id: "sriperumbudur", label: "Sriperumbudur", x: 280, y: 92, primary: false },
-  { id: "oragadam", label: "Oragadam", x: 306, y: 122, primary: false },
-  { id: "hosur", label: "Hosur", x: 140, y: 108, primary: false },
-  { id: "coimbatore", label: "Coimbatore", x: 96, y: 196, primary: false },
-  { id: "tiruppur", label: "Tiruppur", x: 146, y: 192, primary: false },
-  { id: "trichy", label: "Trichy", x: 222, y: 204, primary: false },
-  { id: "madurai", label: "Madurai", x: 178, y: 274, primary: false },
+  {
+    id: "chennai",
+    label: "Chennai HQ",
+    x: 368,
+    y: 74,
+    dx: 0,
+    dy: -16,
+    anchor: "middle" as const,
+    primary: true,
+  },
+  {
+    id: "ambattur",
+    label: "Ambattur",
+    x: 308,
+    y: 44,
+    dx: -10,
+    dy: -8,
+    anchor: "end" as const,
+    primary: false,
+  },
+  {
+    id: "sriperumbudur",
+    label: "Sriperumbudur",
+    x: 256,
+    y: 98,
+    dx: -10,
+    dy: -10,
+    anchor: "end" as const,
+    primary: false,
+  },
+  {
+    id: "oragadam",
+    label: "Oragadam",
+    x: 326,
+    y: 138,
+    dx: 10,
+    dy: 14,
+    anchor: "start" as const,
+    primary: false,
+  },
+  {
+    id: "hosur",
+    label: "Hosur",
+    x: 118,
+    y: 94,
+    dx: 0,
+    dy: -12,
+    anchor: "middle" as const,
+    primary: false,
+  },
+  {
+    id: "coimbatore",
+    label: "Coimbatore",
+    x: 68,
+    y: 212,
+    dx: 0,
+    dy: 18,
+    anchor: "middle" as const,
+    primary: false,
+  },
+  {
+    id: "tiruppur",
+    label: "Tiruppur",
+    x: 158,
+    y: 184,
+    dx: 0,
+    dy: -12,
+    anchor: "middle" as const,
+    primary: false,
+  },
+  {
+    id: "trichy",
+    label: "Trichy",
+    x: 248,
+    y: 212,
+    dx: 12,
+    dy: 4,
+    anchor: "start" as const,
+    primary: false,
+  },
+  {
+    id: "madurai",
+    label: "Madurai",
+    x: 184,
+    y: 284,
+    dx: 0,
+    dy: 18,
+    anchor: "middle" as const,
+    primary: false,
+  },
 ] as const;
 
 const ROUTE_PATHS = [
-  "M350 78 L312 58",
-  "M350 78 L280 92 L306 122",
-  "M350 78 L280 92 L140 108",
-  "M140 108 L96 196 L146 192",
-  "M280 92 L222 204 L178 274",
-  "M146 192 L222 204",
+  { id: "c-amb", d: "M368 74 L308 44", dur: "2.4s" },
+  { id: "c-sri-ora", d: "M368 74 L256 98 L326 138", dur: "3.2s" },
+  { id: "c-hos", d: "M368 74 L256 98 L118 94", dur: "3.8s" },
+  { id: "hos-cbe-tir", d: "M118 94 L68 212 L158 184", dur: "3.6s" },
+  { id: "sri-try-mdu", d: "M256 98 L248 212 L184 284", dur: "4s" },
+  { id: "tir-try", d: "M158 184 L248 212", dur: "2.6s" },
 ] as const;
 
 export function CoverageSection() {
@@ -100,42 +181,98 @@ export function CoverageSection() {
                     />
                   ))}
 
-                  {/* Animated Corridor Routes */}
-                  {ROUTE_PATHS.map((d, idx) => (
+                  {/* Base Corridor Lines */}
+                  {ROUTE_PATHS.map((route) => (
+                    <path
+                      key={`${route.id}-base`}
+                      d={route.d}
+                      fill="none"
+                      stroke="#F36B21"
+                      strokeOpacity="0.25"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                    />
+                  ))}
+
+                  {/* Continuously Moving Dashed Flow Lines */}
+                  {ROUTE_PATHS.map((route) => (
                     <motion.path
-                      key={d}
-                      d={d}
+                      key={route.id}
+                      d={route.d}
                       fill="none"
                       stroke="#F36B21"
                       strokeWidth="2.2"
                       strokeLinecap="round"
-                      strokeDasharray="6 6"
-                      initial={
-                        reduceMotion ? undefined : { pathLength: 0, opacity: 0.3 }
+                      strokeDasharray="6 8"
+                      animate={
+                        reduceMotion
+                          ? undefined
+                          : { strokeDashoffset: [0, -28] }
                       }
-                      whileInView={
-                        reduceMotion ? undefined : { pathLength: 1, opacity: 0.9 }
+                      transition={
+                        reduceMotion
+                          ? undefined
+                          : {
+                              duration: 1.4,
+                              repeat: Infinity,
+                              ease: "linear",
+                            }
                       }
-                      viewport={{ once: true, amount: 0.3 }}
-                      transition={{
-                        duration: 1.2,
-                        delay: idx * 0.14,
-                        ease: "easeOut",
-                      }}
                     />
                   ))}
 
-                  {/* Industrial Hub Nodes */}
+                  {/* Moving Freight Pulse Dots Along Corridors */}
+                  {!reduceMotion
+                    ? ROUTE_PATHS.map((route) => (
+                        <circle
+                          key={`${route.id}-pulse`}
+                          r="3.2"
+                          fill="#FFFFFF"
+                          stroke="#F36B21"
+                          strokeWidth="1.5"
+                        >
+                          <animateMotion
+                            dur={route.dur}
+                            repeatCount="indefinite"
+                            path={route.d}
+                          />
+                        </circle>
+                      ))
+                    : null}
+
+                  {/* Industrial Hub Nodes & Non-Overlapping Labels */}
                   {ROUTE_NODES.map((node) => (
                     <g key={node.id}>
                       {node.primary ? (
-                        <circle
-                          cx={node.x}
-                          cy={node.y}
-                          r="12"
-                          fill="#F36B21"
-                          fillOpacity="0.2"
-                        />
+                        <>
+                          {!reduceMotion ? (
+                            <motion.circle
+                              cx={node.x}
+                              cy={node.y}
+                              r="10"
+                              fill="none"
+                              stroke="#F36B21"
+                              strokeWidth="1.5"
+                              initial={{ scale: 0.8, opacity: 0.8 }}
+                              animate={{ scale: 1.9, opacity: 0 }}
+                              transition={{
+                                duration: 2,
+                                repeat: Infinity,
+                                ease: "easeOut",
+                              }}
+                              style={{
+                                transformOrigin: `${node.x}px ${node.y}px`,
+                              }}
+                            />
+                          ) : null}
+                          <circle
+                            cx={node.x}
+                            cy={node.y}
+                            r="12"
+                            fill="#F36B21"
+                            fillOpacity="0.22"
+                          />
+                        </>
                       ) : null}
                       <circle
                         cx={node.x}
@@ -146,9 +283,9 @@ export function CoverageSection() {
                         strokeWidth="1.5"
                       />
                       <text
-                        x={node.x}
-                        y={node.y - 11}
-                        textAnchor="middle"
+                        x={node.x + node.dx}
+                        y={node.y + node.dy}
+                        textAnchor={node.anchor}
                         fill={node.primary ? "#F36B21" : "#E2E8F0"}
                         fontSize={node.primary ? "11" : "10"}
                         fontWeight={node.primary ? "700" : "500"}
