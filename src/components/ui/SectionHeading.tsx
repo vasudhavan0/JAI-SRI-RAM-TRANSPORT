@@ -23,14 +23,14 @@ export function SectionHeading({
   const isLight = tone === "light";
   const reduceMotion = useReducedMotion();
 
-  const fadeInRightInitial = reduceMotion ? false : { opacity: 0, x: 36 };
-  const fadeInUpInitial = reduceMotion ? false : { opacity: 0, y: 16 };
+  const fadeInRightInitial = reduceMotion ? false : { opacity: 0, x: 22 };
+  const fadeInUpInitial = reduceMotion ? false : { opacity: 0, y: 14 };
   const visibleState = { opacity: 1, x: 0, y: 0 };
 
   return (
     <div
       className={cn(
-        "max-w-3xl",
+        "max-w-3xl overflow-hidden",
         align === "center" && "mx-auto text-center",
         className
       )}
@@ -53,7 +53,7 @@ export function SectionHeading({
         viewport={{ once: true, amount: 0.35 }}
         transition={{ duration: 0.6, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
         className={cn(
-          "mt-3 font-heading text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl",
+          "mt-3 font-heading text-2xl font-bold tracking-tight sm:text-4xl lg:text-5xl",
           isLight ? "text-[#101820]" : "text-white"
         )}
       >

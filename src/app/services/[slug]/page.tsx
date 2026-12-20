@@ -6,6 +6,9 @@ import { SERVICE_METADATA } from "@/data/services";
 import { BUSINESS_INFO } from "@/lib/utils";
 import { en } from "@/locales/en";
 
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://jaisriramtransport.vercel.app";
+
 export function generateStaticParams() {
   return SERVICE_METADATA.map((item) => ({ slug: item.slug }));
 }
@@ -22,11 +25,24 @@ export async function generateMetadata({
     return { title: "Service Not Found" };
   }
 
+  const pageTitle = `${service.title} in Chennai & Tamil Nadu`;
   return {
-    title: `${service.title} in Chennai & Tamil Nadu`,
-    description: service.description,
+    title: pageTitle,
+    description: service.overview,
     alternates: {
       canonical: `/services/${service.slug}`,
+    },
+    openGraph: {
+      type: "website",
+      url: `${siteUrl}/services/${service.slug}`,
+      title: pageTitle,
+      description: service.overview,
+      siteName: "JAI SRI RAM TRANSPORT",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: pageTitle,
+      description: service.overview,
     },
   };
 }
@@ -45,8 +61,56 @@ export default async function ServiceDetailPage({
 
   const otherServices = en.services.items.filter((s) => s.slug !== slug);
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Service",
+        name: service.title,
+        description: service.overview,
+        provider: {
+          "@type": "LocalBusiness",
+          name: BUSINESS_INFO.name,
+          telephone: [...BUSINESS_INFO.phones],
+          email: BUSINESS_INFO.email,
+        },
+        areaServed: {
+          "@type": "State",
+          name: "Tamil Nadu",
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: siteUrl,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Services",
+            item: `${siteUrl}/#services`,
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: service.title,
+            item: `${siteUrl}/services/${service.slug}`,
+          },
+        ],
+      },
+    ],
+  };
+
   return (
-    <main className="flex-1 bg-[#101820] px-4 py-16 text-white sm:px-6 lg:px-8 lg:py-24">
+    <main className="flex-1 bg-[#101820] px-4 py-12 text-white sm:px-6 sm:py-16 lg:px-8 lg:py-24">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <div className="mx-auto max-w-5xl">
         <Link
           href="/#services"
@@ -56,15 +120,15 @@ export default async function ServiceDetailPage({
           <span>Back to All Services</span>
         </Link>
 
-        <h1 className="mt-6 font-heading text-3xl font-bold tracking-tight text-white sm:text-5xl">
+        <h1 className="mt-6 font-heading text-2xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
           {service.title}
         </h1>
-        <p className="mt-4 text-base leading-relaxed text-slate-300 sm:text-lg">
+        <p className="mt-4 text-sm leading-relaxed text-slate-300 sm:text-lg">
           {service.overview}
         </p>
 
-        <div className="mt-10 rounded-2xl border border-white/10 bg-[#222B35] p-6 sm:p-8">
-          <h2 className="font-heading text-xl font-bold text-white">
+        <div className="mt-8 rounded-2xl border border-white/10 bg-[#222B35] p-5 sm:mt-10 sm:p-8">
+          <h2 className="font-heading text-lg font-bold text-white sm:text-xl">
             Operational Highlights
           </h2>
           <ul className="mt-5 space-y-3.5">
@@ -81,17 +145,17 @@ export default async function ServiceDetailPage({
             ))}
           </ul>
 
-          <div className="mt-8 flex flex-wrap items-center gap-4 border-t border-white/10 pt-6">
+          <div className="mt-8 flex flex-col gap-3 border-t border-white/10 pt-6 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
             <Link
               href="/#contact"
-              className="inline-flex items-center gap-2 rounded-lg bg-accent px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#d95512]"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-accent px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#d95512] sm:w-auto"
             >
               <span>Request a Transport Quote</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
             <a
               href={`tel:${BUSINESS_INFO.phones[0].replace(/\s+/g, "")}`}
-              className="inline-flex items-center gap-2 rounded-lg border border-white/20 bg-[#101820] px-5 py-3 text-sm font-semibold text-white transition-colors hover:border-accent hover:text-accent"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-white/20 bg-[#101820] px-5 py-3 text-sm font-semibold text-white transition-colors hover:border-accent hover:text-accent sm:w-auto"
             >
               <Phone className="h-4 w-4" aria-hidden="true" />
               <span>{BUSINESS_INFO.phones[0]}</span>
@@ -99,8 +163,8 @@ export default async function ServiceDetailPage({
           </div>
         </div>
 
-        <section className="mt-16 border-t border-white/10 pt-10">
-          <h2 className="font-heading text-xl font-bold text-white">
+        <section className="mt-14 border-t border-white/10 pt-10 sm:mt-16">
+          <h2 className="font-heading text-lg font-bold text-white sm:text-xl">
             Other Transportation Services
           </h2>
           <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -108,7 +172,7 @@ export default async function ServiceDetailPage({
               <Link
                 key={item.slug}
                 href={`/services/${item.slug}`}
-                className="rounded-xl border border-white/10 bg-[#222B35] p-5 transition-colors hover:border-accent/60"
+                className="glass-hover-card rounded-xl border border-white/10 bg-[#222B35] p-5 hover:border-accent/60"
               >
                 <h3 className="font-heading text-base font-semibold text-white">
                   {item.title}

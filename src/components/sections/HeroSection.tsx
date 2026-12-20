@@ -59,41 +59,41 @@ export function HeroSection() {
         />
       </div>
 
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
         <motion.div
           className="max-w-3xl"
           initial={reduceMotion ? false : { opacity: 0, y: 20 }}
           animate={reduceMotion ? undefined : { opacity: 1, y: 0 }}
           transition={{ duration: 0.65, ease: "easeOut" }}
         >
-          <div className="inline-flex items-center gap-2 rounded-full border border-accent/40 bg-[#222B35]/90 px-4 py-1.5">
+          <div className="inline-flex items-center gap-2 rounded-full border border-accent/40 bg-[#222B35]/90 px-3.5 py-1.5 sm:px-4">
             <span
-              className="h-2 w-2 rounded-full bg-accent"
+              className="h-2 w-2 shrink-0 rounded-full bg-accent"
               aria-hidden="true"
             />
-            <span className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-accent sm:text-xs sm:tracking-[0.16em]">
               {t.hero.badge}
             </span>
           </div>
 
-          <h1 className="mt-6 font-heading text-3xl font-bold leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-6xl">
+          <h1 className="mt-5 font-heading text-[1.85rem] font-bold leading-[1.14] tracking-tight text-white sm:mt-6 sm:text-5xl sm:leading-[1.1] lg:text-6xl">
             {t.hero.h1}
           </h1>
 
-          <p className="mt-5 font-heading text-lg font-semibold tracking-wide text-accent sm:text-2xl">
+          <p className="mt-4 font-heading text-base font-semibold tracking-wide text-accent sm:mt-5 sm:text-2xl">
             {t.hero.subheading}
           </p>
 
-          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-200 sm:text-base">
+          <p className="mt-3.5 max-w-2xl text-sm leading-relaxed text-slate-200 sm:mt-4 sm:text-base">
             {t.hero.description}
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-4">
+          <div className="mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
             <motion.a
               whileHover={reduceMotion ? undefined : { y: -2 }}
               whileTap={reduceMotion ? undefined : { scale: 0.98 }}
               href="#contact"
-              className="inline-flex items-center gap-2 rounded-lg bg-accent px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#d95512]"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-accent px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#d95512] sm:w-auto"
             >
               <span>{t.hero.primaryCta}</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -102,7 +102,7 @@ export function HeroSection() {
               whileHover={reduceMotion ? undefined : { y: -2 }}
               whileTap={reduceMotion ? undefined : { scale: 0.98 }}
               href="#fleet"
-              className="inline-flex items-center gap-2 rounded-lg border border-white/25 bg-[#222B35]/85 px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:border-accent hover:text-accent"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-white/25 bg-[#222B35]/85 px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:border-accent hover:text-accent sm:w-auto"
             >
               <Truck className="h-4 w-4" aria-hidden="true" />
               <span>{t.hero.secondaryCta}</span>

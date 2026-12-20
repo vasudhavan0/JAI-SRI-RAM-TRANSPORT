@@ -31,14 +31,17 @@ export function ScrollReveal({
       const el = containerRef.current;
       if (!el || reducedMotion) return;
 
+      const isMobile = window.innerWidth < 768;
+      const slideX = isMobile ? 16 : 40;
+
       const fromVars: gsap.TweenVars =
         variant === "fadeInRight"
-          ? { x: 42, y: 0, opacity: 0 }
+          ? { x: slideX, y: 0, opacity: 0 }
           : variant === "fadeInLeft"
-            ? { x: -42, y: 0, opacity: 0 }
+            ? { x: -slideX, y: 0, opacity: 0 }
             : variant === "scaleIn"
-              ? { scale: 0.94, y: 12, opacity: 0 }
-              : { y, x: 0, opacity: 0 };
+              ? { scale: 0.96, y: 10, opacity: 0 }
+              : { y: isMobile ? 16 : y, x: 0, opacity: 0 };
 
       gsap.fromTo(el, fromVars, {
         x: 0,

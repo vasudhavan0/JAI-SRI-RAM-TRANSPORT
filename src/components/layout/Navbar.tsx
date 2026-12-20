@@ -57,14 +57,14 @@ export function Navbar() {
       className={cn(
         "z-50 transition-all duration-300",
         isFloating
-          ? "fixed inset-x-3 top-3 mx-auto max-w-7xl rounded-2xl border border-white/20 bg-[#101820]/75 shadow-2xl shadow-black/45 backdrop-blur-xl sm:inset-x-6"
+          ? "fixed inset-x-2.5 top-2.5 mx-auto max-w-7xl rounded-2xl border border-white/20 bg-[#101820]/75 shadow-2xl shadow-black/45 backdrop-blur-xl sm:inset-x-6 sm:top-3"
           : "sticky top-0 w-full border-b border-white/10 bg-[#101820]/95 backdrop-blur-md"
       )}
     >
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-2 px-3 sm:h-16 sm:gap-4 sm:px-6 lg:px-8">
         <a
           href="#home"
-          className="inline-flex shrink-0 items-center gap-2.5 font-heading text-xs font-bold uppercase tracking-[0.14em] text-white sm:text-sm"
+          className="inline-flex min-w-0 shrink items-center gap-2 font-heading text-[11px] font-bold uppercase tracking-[0.12em] text-white sm:gap-2.5 sm:text-sm"
         >
           <Image
             src="/images/logo.webp"
@@ -72,9 +72,9 @@ export function Navbar() {
             width={36}
             height={36}
             priority
-            className="h-9 w-9 shrink-0 rounded-full object-cover ring-1 ring-accent/60"
+            className="h-8 w-8 shrink-0 rounded-full object-cover ring-1 ring-accent/60 sm:h-9 sm:w-9"
           />
-          <span className="hidden sm:inline">{t.brandName}</span>
+          <span className="truncate">{t.brandName}</span>
         </a>
 
         <nav
