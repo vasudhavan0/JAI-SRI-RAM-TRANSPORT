@@ -49,6 +49,7 @@ export const metadata: Metadata = {
     "Commercial Goods Transport",
     "Manufacturing Logistics Transportation",
     "Regular Transportation Contracts Chennai",
+    "House Shifting Services Chennai",
   ],
   authors: [{ name: "JAI SRI RAM TRANSPORT" }],
   creator: "JAI SRI RAM TRANSPORT",

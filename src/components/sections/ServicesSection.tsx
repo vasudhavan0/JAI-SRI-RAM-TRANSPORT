@@ -7,6 +7,7 @@ import {
   Cog,
   Factory,
   FileCheck,
+  Home,
   Layers,
   PackageCheck,
   Route,
@@ -28,6 +29,7 @@ const ICONS: Record<ServiceIconName, typeof Truck> = {
   truck: Truck,
   route: Route,
   fileCheck: FileCheck,
+  home: Home,
 };
 
 export function ServicesSection() {

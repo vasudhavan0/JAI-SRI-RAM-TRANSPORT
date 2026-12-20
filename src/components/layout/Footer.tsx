@@ -101,8 +101,14 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 border-t border-white/10 pt-6 text-xs text-slate-500">
-          © {COPYRIGHT_YEAR} {t.footer.rights}
+        <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-slate-500">
+          <span>© {COPYRIGHT_YEAR} {t.footer.rights}</span>
+          <Link
+            href="/admin"
+            className="text-slate-500 transition-colors hover:text-accent"
+          >
+            Admin Handling
+          </Link>
         </div>
       </ScrollReveal>
     </footer>

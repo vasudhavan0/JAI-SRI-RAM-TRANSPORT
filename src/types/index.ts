@@ -38,7 +38,8 @@ export type ServiceIconName =
   | "packageCheck"
   | "truck"
   | "route"
-  | "fileCheck";
+  | "fileCheck"
+  | "home";
 
 export interface ServiceMetadata {
   readonly slug: string;

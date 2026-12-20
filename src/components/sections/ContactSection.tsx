@@ -34,6 +34,8 @@ export function ContactSection() {
   const [notes, setNotes] = useState("");
   const [errorMsg, setErrorMsg] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [mailtoUrl, setMailtoUrl] = useState("");
 
   useEffect(() => {
     const handleSelectVehicle = (event: Event) => {
@@ -47,7 +49,7 @@ export function ContactSection() {
       window.removeEventListener("jsr-select-vehicle", handleSelectVehicle);
   }, []);
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setErrorMsg("");
     setSubmitted(false);
@@ -65,28 +67,60 @@ export function ContactSection() {
       return;
     }
 
+    setSubmitting(true);
+
+    const payload = {
+      companyName: companyName.trim(),
+      contactPerson: contactPerson.trim(),
+      mobile: mobile.trim(),
+      email: email.trim(),
+      pickup: pickup.trim(),
+      delivery: delivery.trim(),
+      cargoType: cargoType.trim(),
+      loadDetails: loadDetails.trim(),
+      vehicleReq,
+      frequency,
+      notes: notes.trim(),
+    };
+
+    try {
+      await fetch("/api/enquiries", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+    } catch {
+      // Continue with WhatsApp & email client notification even if network API is unavailable
+    }
+
     const lines = [
       `*JAI SRI RAM TRANSPORT — Transport Quote Enquiry*`,
-      `Company: ${companyName.trim()}`,
-      `Contact Person: ${contactPerson.trim()}`,
-      `Mobile: ${mobile.trim()}`,
-      email.trim() ? `Email: ${email.trim()}` : null,
-      `Pickup Location: ${pickup.trim()}`,
-      `Delivery Location: ${delivery.trim()}`,
-      `Cargo Type: ${cargoType.trim()}`,
-      loadDetails.trim() ? `Load Details: ${loadDetails.trim()}` : null,
-      `Vehicle Requirement: ${vehicleReq}`,
-      `Frequency: ${frequency}`,
-      notes.trim() ? `Additional Notes: ${notes.trim()}` : null,
+      `Company: ${payload.companyName}`,
+      `Contact Person: ${payload.contactPerson}`,
+      `Mobile: ${payload.mobile}`,
+      payload.email ? `Email: ${payload.email}` : null,
+      `Pickup Location: ${payload.pickup}`,
+      `Delivery Location: ${payload.delivery}`,
+      `Cargo Type: ${payload.cargoType}`,
+      payload.loadDetails ? `Load Details: ${payload.loadDetails}` : null,
+      `Vehicle Requirement: ${payload.vehicleReq}`,
+      `Frequency: ${payload.frequency}`,
+      payload.notes ? `Additional Notes: ${payload.notes}` : null,
     ].filter(Boolean);
 
+    const messageText = lines.join("\n");
     const primaryDigits = BUSINESS_INFO.phones[0].replace(/[^0-9]/g, "");
-    const url = `https://wa.me/${primaryDigits}?text=${encodeURIComponent(
-      lines.join("\n")
+    const waUrl = `https://wa.me/${primaryDigits}?text=${encodeURIComponent(
+      messageText
     )}`;
+    const emailHref = `mailto:${BUSINESS_INFO.email}?subject=${encodeURIComponent(
+      `Transport Quote Enquiry - ${payload.companyName}`
+    )}&body=${encodeURIComponent(messageText)}`;
 
-    window.open(url, "_blank", "noopener,noreferrer");
+    setMailtoUrl(emailHref);
+    window.open(waUrl, "_blank", "noopener,noreferrer");
     setSubmitted(true);
+    setSubmitting(false);
   };
 
   const inputClass =
@@ -341,19 +375,33 @@ export function ContactSection() {
               {submitted ? (
                 <div
                   role="status"
-                  className="mt-4 flex items-start gap-2 rounded-lg border border-emerald-500/40 bg-emerald-950/40 p-3 text-xs text-emerald-200"
+                  className="mt-4 flex flex-col gap-2 rounded-lg border border-emerald-500/40 bg-emerald-950/40 p-3 text-xs text-emerald-200 sm:flex-row sm:items-center sm:justify-between"
                 >
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
-                  <span>{t.contact.form.successMessage}</span>
+                  <div className="flex items-start gap-2">
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
+                    <span>{t.contact.form.successMessage}</span>
+                  </div>
+                  {mailtoUrl ? (
+                    <a
+                      href={mailtoUrl}
+                      className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-emerald-400/40 bg-emerald-900/50 px-3 py-1.5 font-semibold text-white hover:bg-emerald-800/60"
+                    >
+                      <Mail className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>Open Email</span>
+                    </a>
+                  ) : null}
                 </div>
               ) : null}
 
               <button
                 type="submit"
-                className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-accent px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#d95512] cursor-pointer sm:w-auto"
+                disabled={submitting}
+                className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-accent px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#d95512] disabled:opacity-60 cursor-pointer sm:w-auto"
               >
                 <Send className="h-4 w-4" aria-hidden="true" />
-                <span>{t.contact.form.submitBtn}</span>
+                <span>
+                  {submitting ? "Sending..." : t.contact.form.submitBtn}
+                </span>
               </button>
             </form>
           </ScrollReveal>

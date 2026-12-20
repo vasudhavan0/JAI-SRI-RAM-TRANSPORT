@@ -9,4 +9,5 @@ export const SERVICE_METADATA: readonly ServiceMetadata[] = [
   { slug: "commercial-freight-transportation", icon: "truck" },
   { slug: "intercity-interstate-transportation", icon: "route" },
   { slug: "dedicated-contract-transportation", icon: "fileCheck" },
+  { slug: "house-shifting-relocation", icon: "home" },
 ] as const;

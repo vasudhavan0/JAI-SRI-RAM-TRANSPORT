@@ -186,6 +186,19 @@ export const en: LocaleDictionary = {
           "Single-point contact for ongoing dispatch coordination",
         ],
       },
+      {
+        slug: "house-shifting-relocation",
+        title: "House Shifting & Household Relocation",
+        description:
+          "Safe, reliable house shifting and residential goods transportation across Chennai and Tamil Nadu.",
+        overview:
+          "Alongside our commercial and industrial freight operations, JAI SRI RAM TRANSPORT provides dependable vehicles for house shifting and household goods relocation across Chennai and Tamil Nadu, using closed-body 17 FT trucks and 9 FT pickup vehicles.",
+        highlights: [
+          "Closed-body 17 FT containers for weather-protected household goods",
+          "Customised 9 FT Bolero pickup for compact apartment moves",
+          "Direct door-to-door transportation across Chennai and Tamil Nadu",
+        ],
+      },
     ],
   },
   warehouse: {
@@ -453,7 +466,7 @@ export const en: LocaleDictionary = {
       delivery: "Delivery Location",
       deliveryPlaceholder: "e.g. Hosur / Coimbatore",
       cargoType: "Cargo Type",
-      cargoPlaceholder: "e.g. Industrial components, boxed goods",
+      cargoPlaceholder: "e.g. Industrial components, boxed goods, house shifting",
       loadDetails: "Approximate Load Details",
       loadPlaceholder: "e.g. Pallets, cartons, or machinery dimensions",
       vehicleReq: "Vehicle Requirement",
