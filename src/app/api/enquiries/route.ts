@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import {
   addEnquiry,
   deleteEnquiry,
+  isPersistentKvEnabled,
   listEnquiries,
   updateEnquiryStatus,
   type EnquiryInput,
@@ -23,8 +24,7 @@ async function sendEmailNotification(
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) return false;
 
-  const fromEmail =
-    process.env.RESEND_FROM_EMAIL ?? "onboarding@resend.dev";
+  const fromEmail = process.env.RESEND_FROM_EMAIL ?? "onboarding@resend.dev";
 
   const textBody = [
     `New Transport Enquiry (${enquiryId})`,
@@ -97,12 +97,14 @@ export async function POST(request: Request) {
       delivery,
       cargoType,
       loadDetails: (body.loadDetails ?? "").trim(),
-      vehicleReq: (body.vehicleReq ?? "All Types / Custom Fleet Requirement").trim(),
+      vehicleReq: (
+        body.vehicleReq ?? "All Types / Custom Fleet Requirement"
+      ).trim(),
       frequency: (body.frequency ?? "One-Time Transportation").trim(),
       notes: (body.notes ?? "").trim(),
     };
 
-    const enquiry = addEnquiry(input);
+    const enquiry = await addEnquiry(input);
     const emailSent = await sendEmailNotification(input, enquiry.id);
 
     return NextResponse.json(
@@ -127,7 +129,8 @@ export async function GET(request: Request) {
 
   return NextResponse.json({
     ok: true,
-    enquiries: listEnquiries(),
+    persistentKv: isPersistentKvEnabled(),
+    enquiries: await listEnquiries(),
   });
 }
 
@@ -151,7 +154,7 @@ export async function PATCH(request: Request) {
       );
     }
 
-    const updated = updateEnquiryStatus(body.id, body.status);
+    const updated = await updateEnquiryStatus(body.id, body.status);
     if (!updated) {
       return NextResponse.json(
         { ok: false, error: "Enquiry not found." },
@@ -185,7 +188,7 @@ export async function DELETE(request: Request) {
       );
     }
 
-    const deleted = deleteEnquiry(body.id);
+    const deleted = await deleteEnquiry(body.id);
     if (!deleted) {
       return NextResponse.json(
         { ok: false, error: "Enquiry not found." },
