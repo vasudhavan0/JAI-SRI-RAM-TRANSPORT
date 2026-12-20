@@ -1,97 +1,119 @@
 "use client";
 
-import dynamic from "next/dynamic";
-import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
+import { motion, useReducedMotion } from "framer-motion";
+import { ArrowRight, Ruler, Truck } from "lucide-react";
 import { ScrollReveal } from "@/components/animations/ScrollReveal";
 import { useLocale } from "@/components/providers/LocaleProvider";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-
-const TruckScene = dynamic(() => import("@/components/three/TruckScene"), {
-  ssr: false,
-  loading: () => (
-    <div className="flex h-[340px] w-full items-center justify-center rounded-2xl border border-border-subtle bg-bg-card text-xs uppercase tracking-[0.16em] text-text-secondary sm:h-[420px] lg:h-[460px]">
-      Loading 3D Vehicle View...
-    </div>
-  ),
-});
+import { VEHICLE_SPECS } from "@/data/vehicles";
 
 export function FleetSection() {
   const { t } = useLocale();
-  const sectionRef = useRef<HTMLElement | null>(null);
-  const [shouldRender3D, setShouldRender3D] = useState(false);
+  const reduceMotion = useReducedMotion();
 
-  useEffect(() => {
-    const el = sectionRef.current;
-    if (!el || shouldRender3D) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          setShouldRender3D(true);
-          observer.disconnect();
-        }
-      },
-      { rootMargin: "250px" }
+  const handleVehicleEnquiry = (vehicleName: string) => {
+    window.dispatchEvent(
+      new CustomEvent("jsr-select-vehicle", { detail: vehicleName })
     );
-
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [shouldRender3D]);
+    const contactEl = document.getElementById("contact");
+    contactEl?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+  };
 
   return (
     <section
-      ref={sectionRef}
       id="fleet"
-      className="border-t border-border-subtle bg-bg-primary px-4 py-20 sm:px-6 lg:px-10 lg:py-28"
+      className="border-t border-white/10 bg-[#222B35] px-4 py-20 text-white sm:px-6 lg:px-8 lg:py-24"
     >
       <div className="mx-auto max-w-7xl">
-        <div className="grid items-center gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <ScrollReveal>
-              <SectionHeading
-                eyebrow={t.fleet.eyebrow}
-                title={t.fleet.title}
-                description={t.fleet.description}
-              />
-            </ScrollReveal>
+        <ScrollReveal>
+          <SectionHeading
+            tone="dark"
+            eyebrow={t.fleet.eyebrow}
+            title={t.fleet.title}
+            description={t.fleet.description}
+          />
+        </ScrollReveal>
 
-            <div className="mt-8 space-y-4">
-              {t.fleet.categories.map((cat, idx) => (
-                <ScrollReveal key={cat.title} delay={idx * 0.08}>
-                  <div className="rounded-xl border border-border-subtle bg-bg-card p-5 transition-colors hover:border-accent/40">
-                    <div className="flex items-center justify-between gap-4">
-                      <h3 className="font-heading text-base font-semibold text-text-primary">
-                        {cat.title}
+        <div className="mt-12 grid gap-6 lg:grid-cols-3">
+          {t.fleet.vehicles.map((vehicle, idx) => {
+            const spec = VEHICLE_SPECS[idx] ?? VEHICLE_SPECS[0];
+
+            return (
+              <ScrollReveal key={vehicle.id} delay={idx * 0.08}>
+                <motion.article
+                  whileHover={reduceMotion ? undefined : { y: -4 }}
+                  transition={{ duration: 0.2 }}
+                  className="flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#101820] transition-colors hover:border-accent/60"
+                >
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#080B0E]">
+                    <Image
+                      src={spec.image}
+                      alt={vehicle.name}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 33vw"
+                      className="object-cover transition-transform duration-500 hover:scale-105"
+                    />
+                  </div>
+
+                  <div className="flex flex-1 flex-col justify-between p-6">
+                    <div>
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="inline-flex items-center gap-1.5 rounded-full border border-accent/40 bg-[#222B35] px-3 py-1 text-xs font-semibold text-accent">
+                          <Ruler className="h-3.5 w-3.5" aria-hidden="true" />
+                          {spec.lengthSpec}
+                        </span>
+                        <Truck
+                          className="h-4 w-4 text-slate-400"
+                          aria-hidden="true"
+                        />
+                      </div>
+
+                      <h3 className="mt-4 font-heading text-xl font-bold text-white">
+                        {vehicle.name}
                       </h3>
-                      <span className="shrink-0 rounded-full border border-accent/30 bg-bg-secondary px-2.5 py-0.5 text-[11px] font-medium text-accent">
-                        {cat.capacity}
-                      </span>
-                    </div>
-                    <p className="mt-2 text-xs leading-relaxed text-text-secondary sm:text-sm">
-                      {cat.subtitle}
-                    </p>
-                  </div>
-                </ScrollReveal>
-              ))}
-            </div>
-          </div>
 
-          <div className="lg:col-span-7">
-            <ScrollReveal>
-              <div className="relative overflow-hidden rounded-2xl border border-border-subtle bg-bg-secondary/70 p-3 sm:p-4">
-                {shouldRender3D ? (
-                  <TruckScene />
-                ) : (
-                  <div className="flex h-[340px] w-full items-center justify-center rounded-2xl border border-border-subtle bg-bg-card text-xs uppercase tracking-[0.16em] text-text-secondary sm:h-[420px] lg:h-[460px]">
-                    3D Fleet Preview
+                      <dl className="mt-4 space-y-3 text-xs sm:text-sm">
+                        <div>
+                          <dt className="font-semibold uppercase tracking-wider text-slate-400">
+                            {t.fleet.configLabel}
+                          </dt>
+                          <dd className="mt-0.5 text-slate-200">
+                            {vehicle.configuration}
+                          </dd>
+                        </div>
+                        <div>
+                          <dt className="font-semibold uppercase tracking-wider text-slate-400">
+                            {t.fleet.cargoLabel}
+                          </dt>
+                          <dd className="mt-0.5 text-slate-300">
+                            {vehicle.cargo}
+                          </dd>
+                        </div>
+                        <div>
+                          <dt className="font-semibold uppercase tracking-wider text-slate-400">
+                            {t.fleet.dimensionLabel}
+                          </dt>
+                          <dd className="mt-0.5 text-slate-200">
+                            {vehicle.dimensions}
+                          </dd>
+                        </div>
+                      </dl>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => handleVehicleEnquiry(spec.name)}
+                      className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-accent px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#d95512] cursor-pointer"
+                    >
+                      <span>{t.fleet.enquiryBtn}</span>
+                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    </button>
                   </div>
-                )}
-                <p className="mt-2 text-center text-[11px] uppercase tracking-[0.16em] text-text-secondary">
-                  {t.fleet.interactiveHint}
-                </p>
-              </div>
-            </ScrollReveal>
-          </div>
+                </motion.article>
+              </ScrollReveal>
+            );
+          })}
         </div>
       </div>
     </section>

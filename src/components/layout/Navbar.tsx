@@ -1,30 +1,47 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { useLocale } from "@/components/providers/LocaleProvider";
 import { LanguageSwitcher } from "@/components/ui/LanguageSwitcher";
 import { NAV_ITEMS } from "@/data/navigation";
+import { cn } from "@/lib/utils";
 
 export function Navbar() {
   const { t } = useLocale();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [activeId, setActiveId] = useState<string>("home");
 
-  const navLabels: Record<string, string> = {
-    about: t.nav.about,
-    fleet: t.nav.fleet,
-    services: t.nav.services,
-    industries: t.nav.industries,
-    contact: t.nav.contact,
-  };
+  useEffect(() => {
+    const sectionIds = NAV_ITEMS.map((item) => item.id);
+    const elements = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
+
+    if (elements.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setActiveId(entry.target.id);
+          }
+        }
+      },
+      { rootMargin: "-35% 0px -55% 0px", threshold: 0.01 }
+    );
+
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-border-subtle bg-bg-primary/80 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-10">
+    <header className="sticky top-0 z-50 border-b border-white/10 bg-[#101820]/95 backdrop-blur-md">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <a
-          href="#"
-          className="inline-flex items-center gap-2.5 font-heading text-xs font-bold uppercase tracking-[0.16em] text-text-primary sm:text-sm"
+          href="#home"
+          className="inline-flex shrink-0 items-center gap-2.5 font-heading text-xs font-bold uppercase tracking-[0.14em] text-white sm:text-sm"
         >
           <Image
             src="/images/logo.webp"
@@ -34,42 +51,50 @@ export function Navbar() {
             priority
             className="h-9 w-9 shrink-0 rounded-full object-cover ring-1 ring-accent/60"
           />
-          <span>{t.brandName}</span>
+          <span className="hidden sm:inline">{t.brandName}</span>
         </a>
 
         <nav
           aria-label="Primary navigation"
-          className="hidden items-center gap-7 md:flex"
+          className="hidden items-center gap-5 xl:flex"
         >
-          {NAV_ITEMS.map((item) => (
-            <a
-              key={item.id}
-              href={item.href}
-              className="text-xs font-medium uppercase tracking-[0.12em] text-text-secondary transition-colors hover:text-accent"
-            >
-              {navLabels[item.id]}
-            </a>
-          ))}
+          {NAV_ITEMS.map((item) => {
+            const isActive = activeId === item.id;
+            return (
+              <a
+                key={item.id}
+                href={item.href}
+                className={cn(
+                  "whitespace-nowrap text-xs font-medium tracking-wide transition-colors",
+                  isActive
+                    ? "text-accent font-semibold"
+                    : "text-slate-300 hover:text-white"
+                )}
+              >
+                {t.nav[item.id]}
+              </a>
+            );
+          })}
         </nav>
 
-        <div className="hidden items-center gap-3 md:flex">
+        <div className="hidden items-center gap-3 xl:flex">
           <LanguageSwitcher />
           <a
             href="#contact"
-            className="rounded-lg bg-accent px-4 py-2 text-xs font-semibold uppercase tracking-[0.1em] text-bg-primary transition-opacity hover:opacity-90"
+            className="whitespace-nowrap rounded-lg bg-accent px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#d95512]"
           >
             {t.nav.cta}
           </a>
         </div>
 
-        <div className="flex items-center gap-2 md:hidden">
+        <div className="flex items-center gap-2 xl:hidden">
           <LanguageSwitcher />
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border-subtle bg-bg-secondary text-text-primary cursor-pointer"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/15 bg-[#222B35] text-white cursor-pointer"
           >
             {mobileOpen ? (
               <X className="h-4 w-4" aria-hidden="true" />
@@ -81,25 +106,30 @@ export function Navbar() {
       </div>
 
       {mobileOpen ? (
-        <div className="border-t border-border-subtle bg-bg-primary/95 px-4 py-4 backdrop-blur-md md:hidden">
-          <nav
-            aria-label="Mobile navigation"
-            className="flex flex-col gap-3"
-          >
-            {NAV_ITEMS.map((item) => (
-              <a
-                key={item.id}
-                href={item.href}
-                onClick={() => setMobileOpen(false)}
-                className="rounded-lg px-3 py-2 text-sm font-medium text-text-secondary transition-colors hover:bg-bg-secondary hover:text-accent"
-              >
-                {navLabels[item.id]}
-              </a>
-            ))}
+        <div className="border-t border-white/10 bg-[#101820] px-4 py-4 xl:hidden">
+          <nav aria-label="Mobile navigation" className="grid gap-1.5">
+            {NAV_ITEMS.map((item) => {
+              const isActive = activeId === item.id;
+              return (
+                <a
+                  key={item.id}
+                  href={item.href}
+                  onClick={() => setMobileOpen(false)}
+                  className={cn(
+                    "rounded-lg px-3 py-2 text-sm font-medium transition-colors",
+                    isActive
+                      ? "bg-[#222B35] text-accent"
+                      : "text-slate-300 hover:bg-[#222B35] hover:text-white"
+                  )}
+                >
+                  {t.nav[item.id]}
+                </a>
+              );
+            })}
             <a
               href="#contact"
               onClick={() => setMobileOpen(false)}
-              className="mt-1 rounded-lg bg-accent px-4 py-2.5 text-center text-sm font-semibold text-bg-primary"
+              className="mt-2 rounded-lg bg-accent px-4 py-2.5 text-center text-sm font-semibold text-white"
             >
               {t.nav.cta}
             </a>

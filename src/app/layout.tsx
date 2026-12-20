@@ -17,31 +17,37 @@ const inter = Inter({
   display: "swap",
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://jaisriramtransport.vercel.app";
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#0B0F14",
+  themeColor: "#101820",
   colorScheme: "dark",
 };
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
+  alternates: {
+    canonical: "/",
+  },
   title: {
-    default: "JAI SRI RAM TRANSPORT | Industrial Road Goods Transportation in Tamil Nadu",
+    default:
+      "JAI SRI RAM TRANSPORT | Goods Transport Services in Chennai & Tamil Nadu",
     template: "%s | JAI SRI RAM TRANSPORT",
   },
   description:
-    "JAI SRI RAM TRANSPORT — Approximately 30 years of experience in commercial road goods transportation across Chennai and Tamil Nadu for manufacturing companies, factories, warehouses, and corporate clients.",
+    "JAI SRI RAM TRANSPORT provides reliable goods transport services in Chennai and industrial transportation services across Tamil Nadu with ~30 years of experience.",
   keywords: [
-    "JAI SRI RAM TRANSPORT",
-    "road goods transportation",
-    "Chennai transport",
-    "Tamil Nadu logistics",
-    "industrial freight",
-    "factory goods transport",
-    "commercial fleet Tamil Nadu",
+    "Goods Transport Services in Chennai",
+    "Industrial Transportation Services Tamil Nadu",
+    "Warehouse-to-Warehouse Transportation",
+    "Factory Goods Transportation",
+    "E-commerce Warehouse Transportation",
+    "Commercial Goods Transport",
+    "Manufacturing Logistics Transportation",
+    "Regular Transportation Contracts Chennai",
   ],
   authors: [{ name: "JAI SRI RAM TRANSPORT" }],
   icons: {

@@ -1,54 +1,86 @@
 "use client";
 
-import { Factory, Route, Truck, Warehouse } from "lucide-react";
+import Link from "next/link";
+import { motion, useReducedMotion } from "framer-motion";
+import {
+  ArrowRight,
+  Cog,
+  Factory,
+  FileCheck,
+  Layers,
+  PackageCheck,
+  Route,
+  Truck,
+  Warehouse,
+} from "lucide-react";
 import { ScrollReveal } from "@/components/animations/ScrollReveal";
 import { useLocale } from "@/components/providers/LocaleProvider";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { SERVICE_ITEMS } from "@/data/services";
+import { SERVICE_METADATA } from "@/data/services";
+import type { ServiceIconName } from "@/types";
 
-const ICONS = {
+const ICONS: Record<ServiceIconName, typeof Truck> = {
   factory: Factory,
   warehouse: Warehouse,
+  cog: Cog,
+  layers: Layers,
+  packageCheck: PackageCheck,
   truck: Truck,
   route: Route,
-} as const;
+  fileCheck: FileCheck,
+};
 
 export function ServicesSection() {
   const { t } = useLocale();
+  const reduceMotion = useReducedMotion();
 
   return (
     <section
       id="services"
-      className="border-t border-black/15 bg-accent px-4 py-20 text-black sm:px-6 lg:px-10 lg:py-28"
+      className="border-t border-white/10 bg-[#101820] px-4 py-20 text-white sm:px-6 lg:px-8 lg:py-24"
     >
       <div className="mx-auto max-w-7xl">
         <ScrollReveal>
           <SectionHeading
-            tone="orange"
+            tone="dark"
             eyebrow={t.services.eyebrow}
             title={t.services.title}
             description={t.services.description}
           />
         </ScrollReveal>
 
-        <div className="mt-12 grid gap-5 sm:grid-cols-2">
+        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {t.services.items.map((item, idx) => {
-            const iconKey = SERVICE_ITEMS[idx]?.icon ?? "truck";
+            const iconKey = SERVICE_METADATA[idx]?.icon ?? "truck";
             const Icon = ICONS[iconKey];
 
             return (
-              <ScrollReveal key={item.title} delay={idx * 0.08}>
-                <article className="flex h-full flex-col rounded-2xl border border-black bg-black p-6 text-white transition-transform hover:-translate-y-0.5 sm:p-7">
-                  <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-accent/40 bg-neutral-900 text-accent">
-                    <Icon className="h-5 w-5" aria-hidden="true" />
+              <ScrollReveal key={item.slug} delay={(idx % 4) * 0.07}>
+                <motion.article
+                  whileHover={reduceMotion ? undefined : { y: -4 }}
+                  transition={{ duration: 0.2 }}
+                  className="flex h-full flex-col justify-between rounded-2xl border border-white/10 bg-[#222B35] p-6 transition-colors hover:border-accent/60"
+                >
+                  <div>
+                    <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-accent/35 bg-[#101820] text-accent">
+                      <Icon className="h-5 w-5" aria-hidden="true" />
+                    </div>
+                    <h3 className="mt-5 font-heading text-lg font-semibold text-white">
+                      {item.title}
+                    </h3>
+                    <p className="mt-2.5 text-sm leading-relaxed text-slate-300">
+                      {item.description}
+                    </p>
                   </div>
-                  <h3 className="mt-5 font-heading text-xl font-semibold text-white">
-                    {item.title}
-                  </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-neutral-300">
-                    {item.description}
-                  </p>
-                </article>
+
+                  <Link
+                    href={`/services/${item.slug}`}
+                    className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-accent transition-colors hover:text-white"
+                  >
+                    <span>{t.services.learnMore}</span>
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </Link>
+                </motion.article>
               </ScrollReveal>
             );
           })}

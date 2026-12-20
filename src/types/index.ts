@@ -18,18 +18,38 @@ export interface FrameSequenceConfig {
 }
 
 export interface NavItem {
-  readonly id: string;
+  readonly id:
+    | "home"
+    | "about"
+    | "services"
+    | "warehouse"
+    | "industries"
+    | "fleet"
+    | "coverage"
+    | "contact";
   readonly href: string;
 }
 
-export interface ServiceItem {
-  readonly id: string;
-  readonly icon: "factory" | "warehouse" | "truck" | "route";
+export type ServiceIconName =
+  | "factory"
+  | "warehouse"
+  | "cog"
+  | "layers"
+  | "packageCheck"
+  | "truck"
+  | "route"
+  | "fileCheck";
+
+export interface ServiceMetadata {
+  readonly slug: string;
+  readonly icon: ServiceIconName;
 }
 
-export interface FleetCategory {
+export interface VehicleSpec {
   readonly id: string;
-  readonly capacityLabel: string;
+  readonly name: string;
+  readonly image: string;
+  readonly lengthSpec: string;
 }
 
 export interface LocaleDictionary {
@@ -42,58 +62,127 @@ export interface LocaleDictionary {
   readonly notFoundTitle: string;
   readonly notFoundMessage: string;
   readonly backHome: string;
-  readonly nav: {
-    readonly about: string;
-    readonly fleet: string;
-    readonly services: string;
-    readonly industries: string;
-    readonly contact: string;
+  readonly whatsappFloatLabel: string;
+  readonly nav: Record<NavItem["id"], string> & {
     readonly cta: string;
   };
   readonly hero: {
     readonly badge: string;
+    readonly h1: string;
+    readonly subheading: string;
+    readonly description: string;
     readonly primaryCta: string;
     readonly secondaryCta: string;
-    readonly scrollHint: string;
   };
-  readonly about: {
+  readonly intro: {
     readonly eyebrow: string;
     readonly title: string;
-    readonly description: string;
-    readonly highlights: readonly {
-      readonly value: string;
+    readonly paragraphs: readonly string[];
+    readonly points: readonly string[];
+  };
+  readonly stats: {
+    readonly eyebrow: string;
+    readonly title: string;
+    readonly items: readonly {
+      readonly numericTarget?: number;
+      readonly prefix?: string;
+      readonly suffix?: string;
+      readonly valueText?: string;
       readonly label: string;
-    }[];
-  };
-  readonly fleet: {
-    readonly eyebrow: string;
-    readonly title: string;
-    readonly description: string;
-    readonly interactiveHint: string;
-    readonly categories: readonly {
-      readonly title: string;
-      readonly subtitle: string;
-      readonly capacity: string;
+      readonly detail: string;
     }[];
   };
   readonly services: {
     readonly eyebrow: string;
     readonly title: string;
     readonly description: string;
+    readonly learnMore: string;
     readonly items: readonly {
+      readonly slug: string;
       readonly title: string;
       readonly description: string;
+      readonly overview: string;
+      readonly highlights: readonly string[];
     }[];
+  };
+  readonly warehouse: {
+    readonly eyebrow: string;
+    readonly title: string;
+    readonly description: string;
+    readonly capabilitiesTitle: string;
+    readonly capabilities: readonly string[];
+    readonly targetsTitle: string;
+    readonly targets: readonly string[];
+    readonly cta: string;
   };
   readonly industries: {
     readonly eyebrow: string;
     readonly title: string;
     readonly description: string;
-    readonly corridorsTitle: string;
-    readonly corridors: readonly string[];
     readonly items: readonly {
       readonly title: string;
       readonly description: string;
+    }[];
+  };
+  readonly fleet: {
+    readonly eyebrow: string;
+    readonly title: string;
+    readonly description: string;
+    readonly configLabel: string;
+    readonly cargoLabel: string;
+    readonly dimensionLabel: string;
+    readonly enquiryBtn: string;
+    readonly vehicles: readonly {
+      readonly id: string;
+      readonly name: string;
+      readonly configuration: string;
+      readonly cargo: string;
+      readonly dimensions: string;
+    }[];
+  };
+  readonly process: {
+    readonly eyebrow: string;
+    readonly title: string;
+    readonly description: string;
+    readonly steps: readonly {
+      readonly step: string;
+      readonly title: string;
+      readonly description: string;
+    }[];
+  };
+  readonly whyChoose: {
+    readonly eyebrow: string;
+    readonly title: string;
+    readonly description: string;
+    readonly items: readonly {
+      readonly title: string;
+      readonly description: string;
+    }[];
+  };
+  readonly coverage: {
+    readonly eyebrow: string;
+    readonly title: string;
+    readonly description: string;
+    readonly hubsTitle: string;
+    readonly hubs: readonly string[];
+  };
+  readonly contracts: {
+    readonly eyebrow: string;
+    readonly title: string;
+    readonly description: string;
+    readonly plans: readonly {
+      readonly title: string;
+      readonly summary: string;
+      readonly bestFor: string;
+    }[];
+    readonly cta: string;
+  };
+  readonly faq: {
+    readonly eyebrow: string;
+    readonly title: string;
+    readonly items: readonly {
+      readonly question: string;
+      readonly answer: string;
     }[];
   };
   readonly contact: {
@@ -105,25 +194,40 @@ export interface LocaleDictionary {
     readonly locationTitle: string;
     readonly whatsappLabel: string;
     readonly callLabel: string;
-    readonly quoteForm: {
+    readonly form: {
       readonly title: string;
       readonly subtitle: string;
-      readonly pickupLabel: string;
+      readonly companyName: string;
+      readonly companyPlaceholder: string;
+      readonly contactPerson: string;
+      readonly contactPlaceholder: string;
+      readonly mobile: string;
+      readonly mobilePlaceholder: string;
+      readonly email: string;
+      readonly emailPlaceholder: string;
+      readonly pickup: string;
       readonly pickupPlaceholder: string;
-      readonly dropLabel: string;
-      readonly dropPlaceholder: string;
-      readonly cargoLabel: string;
+      readonly delivery: string;
+      readonly deliveryPlaceholder: string;
+      readonly cargoType: string;
       readonly cargoPlaceholder: string;
-      readonly frequencyLabel: string;
-      readonly oneTime: string;
-      readonly contract: string;
-      readonly phoneLabel: string;
-      readonly phonePlaceholder: string;
-      readonly submitWhatsApp: string;
+      readonly loadDetails: string;
+      readonly loadPlaceholder: string;
+      readonly vehicleReq: string;
+      readonly frequency: string;
+      readonly frequencies: readonly string[];
+      readonly notes: string;
+      readonly notesPlaceholder: string;
+      readonly submitBtn: string;
+      readonly validationError: string;
+      readonly successMessage: string;
     };
   };
-  readonly whatsappFloatLabel: string;
   readonly footer: {
+    readonly summary: string;
+    readonly quickLinksTitle: string;
+    readonly servicesTitle: string;
+    readonly contactTitle: string;
     readonly rights: string;
     readonly regionNote: string;
   };

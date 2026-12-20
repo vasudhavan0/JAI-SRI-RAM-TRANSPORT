@@ -1,8 +1,12 @@
-import type { ServiceItem } from "@/types";
+import type { ServiceMetadata } from "@/types";
 
-export const SERVICE_ITEMS: readonly ServiceItem[] = [
-  { id: "manufacturing", icon: "factory" },
-  { id: "warehouse", icon: "warehouse" },
-  { id: "contract", icon: "truck" },
-  { id: "network", icon: "route" },
+export const SERVICE_METADATA: readonly ServiceMetadata[] = [
+  { slug: "manufacturing-factory-transportation", icon: "factory" },
+  { slug: "warehouse-to-warehouse-transportation", icon: "warehouse" },
+  { slug: "industrial-machinery-transportation", icon: "cog" },
+  { slug: "raw-materials-transportation", icon: "layers" },
+  { slug: "finished-goods-distribution", icon: "packageCheck" },
+  { slug: "commercial-freight-transportation", icon: "truck" },
+  { slug: "intercity-interstate-transportation", icon: "route" },
+  { slug: "dedicated-contract-transportation", icon: "fileCheck" },
 ] as const;

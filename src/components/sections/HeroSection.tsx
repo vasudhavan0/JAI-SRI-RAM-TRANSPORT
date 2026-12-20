@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import { useCallback, useRef, useState } from "react";
-import { ArrowDownRight } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
+import { ArrowRight, Truck } from "lucide-react";
 import { ScrollVideoCanvas } from "@/components/animations/ScrollVideoCanvas";
 import { useLocale } from "@/components/providers/LocaleProvider";
 
@@ -10,6 +11,7 @@ export function HeroSection() {
   const sectionRef = useRef<HTMLElement | null>(null);
   const { t } = useLocale();
   const [scrollProgress, setScrollProgress] = useState(0);
+  const reduceMotion = useReducedMotion();
 
   const handleProgress = useCallback((progress: number) => {
     setScrollProgress(progress);
@@ -17,19 +19,27 @@ export function HeroSection() {
 
   return (
     <section
+      id="home"
       ref={sectionRef}
-      className="relative flex min-h-screen w-full items-center overflow-hidden bg-bg-primary pt-16"
+      className="relative flex min-h-[calc(100vh-4rem)] w-full items-center overflow-hidden bg-[#101820]"
     >
-      {/* Primary Hero Image + Scroll-controlled 39-frame WebP sequence */}
+      {/* Cinematic Commercial Truck Background + 39-Frame Scroll Sequence */}
       <div className="absolute inset-0 z-0">
-        <Image
-          src="/images/hero image.webp"
-          alt="JAI SRI RAM TRANSPORT commercial fleet"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-center"
-        />
+        <motion.div
+          className="absolute inset-0"
+          initial={reduceMotion ? false : { scale: 1.06 }}
+          animate={reduceMotion ? undefined : { scale: 1 }}
+          transition={{ duration: 1.8, ease: "easeOut" }}
+        >
+          <Image
+            src="/images/hero image.webp"
+            alt="JAI SRI RAM TRANSPORT commercial goods transportation truck on highway"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-center"
+          />
+        </motion.div>
         <div
           className="absolute inset-0 transition-opacity duration-200"
           style={{ opacity: Math.min(1, scrollProgress / 0.06) }}
@@ -41,17 +51,22 @@ export function HeroSection() {
         </div>
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-bg-primary/92 via-bg-primary/70 to-bg-primary/35"
+          className="absolute inset-0 bg-[#101820]/75"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-bg-primary via-transparent to-bg-primary/60"
+          className="absolute inset-0 bg-gradient-to-r from-[#101820] via-[#101820]/80 to-transparent"
         />
       </div>
 
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-20 sm:px-6 lg:px-10">
-        <div className="max-w-3xl">
-          <div className="inline-flex items-center gap-2.5 rounded-full border border-accent/35 bg-bg-card/85 px-4 py-1.5 backdrop-blur-sm">
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+        <motion.div
+          className="max-w-3xl"
+          initial={reduceMotion ? false : { opacity: 0, y: 20 }}
+          animate={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+          transition={{ duration: 0.65, ease: "easeOut" }}
+        >
+          <div className="inline-flex items-center gap-2 rounded-full border border-accent/40 bg-[#222B35]/90 px-4 py-1.5">
             <span
               className="h-2 w-2 rounded-full bg-accent"
               aria-hidden="true"
@@ -61,39 +76,39 @@ export function HeroSection() {
             </span>
           </div>
 
-          <h1 className="mt-6 font-heading text-4xl font-bold leading-[1.05] tracking-tight text-text-primary sm:text-6xl lg:text-7xl">
-            {t.brandName}
+          <h1 className="mt-6 font-heading text-3xl font-bold leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-6xl">
+            {t.hero.h1}
           </h1>
 
-          <div className="mt-5 space-y-1.5">
-            <p className="font-heading text-xl font-semibold tracking-wide text-accent sm:text-2xl lg:text-3xl">
-              {t.experienceLine}
-            </p>
-            <p className="font-heading text-xl font-medium tracking-wide text-text-primary/90 sm:text-2xl lg:text-3xl">
-              {t.tagline}
-            </p>
-          </div>
-
-          <p className="mt-6 max-w-2xl text-sm leading-relaxed text-text-secondary sm:text-base">
-            {t.coverageLabel}
+          <p className="mt-5 font-heading text-lg font-semibold tracking-wide text-accent sm:text-2xl">
+            {t.hero.subheading}
           </p>
 
-          <div className="mt-9 flex flex-wrap items-center gap-4">
-            <a
+          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-200 sm:text-base">
+            {t.hero.description}
+          </p>
+
+          <div className="mt-8 flex flex-wrap items-center gap-4">
+            <motion.a
+              whileHover={reduceMotion ? undefined : { y: -2 }}
+              whileTap={reduceMotion ? undefined : { scale: 0.98 }}
               href="#contact"
-              className="inline-flex items-center gap-2 rounded-lg bg-accent px-6 py-3 text-sm font-semibold text-bg-primary transition-opacity hover:opacity-90"
+              className="inline-flex items-center gap-2 rounded-lg bg-accent px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#d95512]"
             >
               <span>{t.hero.primaryCta}</span>
-              <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
-            </a>
-            <a
-              href="#services"
-              className="inline-flex items-center gap-2 rounded-lg border border-border-subtle bg-bg-secondary/80 px-6 py-3 text-sm font-semibold text-text-primary backdrop-blur-sm transition-colors hover:border-accent/60 hover:text-accent"
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </motion.a>
+            <motion.a
+              whileHover={reduceMotion ? undefined : { y: -2 }}
+              whileTap={reduceMotion ? undefined : { scale: 0.98 }}
+              href="#fleet"
+              className="inline-flex items-center gap-2 rounded-lg border border-white/25 bg-[#222B35]/85 px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:border-accent hover:text-accent"
             >
-              {t.hero.secondaryCta}
-            </a>
+              <Truck className="h-4 w-4" aria-hidden="true" />
+              <span>{t.hero.secondaryCta}</span>
+            </motion.a>
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );
