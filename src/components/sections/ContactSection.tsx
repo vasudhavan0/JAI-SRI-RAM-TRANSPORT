@@ -1,5 +1,6 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useEffect, useState, type FormEvent } from "react";
 import {
   AlertCircle,
@@ -8,16 +9,20 @@ import {
   MapPin,
   MessageCircle,
   Phone,
-  Send,
+  Save,
 } from "lucide-react";
 import { ScrollReveal } from "@/components/animations/ScrollReveal";
 import { useLocale } from "@/components/providers/LocaleProvider";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { VEHICLE_SPECS } from "@/data/vehicles";
+import type { EnquiryRecord } from "@/lib/enquiriesStore";
 import { BUSINESS_INFO } from "@/lib/utils";
+
+const LOCAL_ENQUIRIES_KEY = "jsr_local_enquiries";
 
 export function ContactSection() {
   const { t } = useLocale();
+  const router = useRouter();
 
   const [companyName, setCompanyName] = useState("");
   const [contactPerson, setContactPerson] = useState("");
@@ -35,7 +40,6 @@ export function ContactSection() {
   const [errorMsg, setErrorMsg] = useState("");
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
-  const [mailtoUrl, setMailtoUrl] = useState("");
 
   useEffect(() => {
     const handleSelectVehicle = (event: Event) => {
@@ -83,18 +87,49 @@ export function ContactSection() {
       notes: notes.trim(),
     };
 
+    let savedRecord: EnquiryRecord = {
+      ...payload,
+      id: `ENQ-${Date.now().toString(36).toUpperCase()}`,
+      createdAt: new Date().toISOString(),
+      status: "new",
+    };
+
     try {
-      await fetch("/api/enquiries", {
+      const res = await fetch("/api/enquiries", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
+      if (res.ok) {
+        const data = (await res.json()) as {
+          ok: boolean;
+          enquiry?: EnquiryRecord;
+        };
+        if (data.enquiry) {
+          savedRecord = data.enquiry;
+        }
+      }
     } catch {
-      // Continue with WhatsApp & email client notification even if network API is unavailable
+      // Fallback to localStorage record
+    }
+
+    try {
+      const existingRaw = window.localStorage.getItem(LOCAL_ENQUIRIES_KEY);
+      const existing = existingRaw
+        ? (JSON.parse(existingRaw) as EnquiryRecord[])
+        : [];
+      const next = [
+        savedRecord,
+        ...existing.filter((item) => item.id !== savedRecord.id),
+      ];
+      window.localStorage.setItem(LOCAL_ENQUIRIES_KEY, JSON.stringify(next));
+    } catch {
+      // Ignore storage errors
     }
 
     const lines = [
       `*JAI SRI RAM TRANSPORT — Transport Quote Enquiry*`,
+      `ID: ${savedRecord.id}`,
       `Company: ${payload.companyName}`,
       `Contact Person: ${payload.contactPerson}`,
       `Mobile: ${payload.mobile}`,
@@ -108,19 +143,15 @@ export function ContactSection() {
       payload.notes ? `Additional Notes: ${payload.notes}` : null,
     ].filter(Boolean);
 
-    const messageText = lines.join("\n");
     const primaryDigits = BUSINESS_INFO.phones[0].replace(/[^0-9]/g, "");
     const waUrl = `https://wa.me/${primaryDigits}?text=${encodeURIComponent(
-      messageText
+      lines.join("\n")
     )}`;
-    const emailHref = `mailto:${BUSINESS_INFO.email}?subject=${encodeURIComponent(
-      `Transport Quote Enquiry - ${payload.companyName}`
-    )}&body=${encodeURIComponent(messageText)}`;
 
-    setMailtoUrl(emailHref);
     window.open(waUrl, "_blank", "noopener,noreferrer");
     setSubmitted(true);
     setSubmitting(false);
+    router.push("/admin");
   };
 
   const inputClass =
@@ -375,21 +406,10 @@ export function ContactSection() {
               {submitted ? (
                 <div
                   role="status"
-                  className="mt-4 flex flex-col gap-2 rounded-lg border border-emerald-500/40 bg-emerald-950/40 p-3 text-xs text-emerald-200 sm:flex-row sm:items-center sm:justify-between"
+                  className="mt-4 flex items-start gap-2 rounded-lg border border-emerald-500/40 bg-emerald-950/40 p-3 text-xs text-emerald-200"
                 >
-                  <div className="flex items-start gap-2">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
-                    <span>{t.contact.form.successMessage}</span>
-                  </div>
-                  {mailtoUrl ? (
-                    <a
-                      href={mailtoUrl}
-                      className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-emerald-400/40 bg-emerald-900/50 px-3 py-1.5 font-semibold text-white hover:bg-emerald-800/60"
-                    >
-                      <Mail className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>Open Email</span>
-                    </a>
-                  ) : null}
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
+                  <span>Enquiry saved and WhatsApp notification opened. Redirecting to Admin...</span>
                 </div>
               ) : null}
 
@@ -398,9 +418,9 @@ export function ContactSection() {
                 disabled={submitting}
                 className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-accent px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#d95512] disabled:opacity-60 cursor-pointer sm:w-auto"
               >
-                <Send className="h-4 w-4" aria-hidden="true" />
+                <Save className="h-4 w-4" aria-hidden="true" />
                 <span>
-                  {submitting ? "Sending..." : t.contact.form.submitBtn}
+                  {submitting ? "Saving..." : "Save & Notify WhatsApp"}
                 </span>
               </button>
             </form>

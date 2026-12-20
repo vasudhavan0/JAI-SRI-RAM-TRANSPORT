@@ -10,57 +10,21 @@ import {
 } from "@/lib/enquiriesStore";
 import { BUSINESS_INFO } from "@/lib/utils";
 
+const ADMIN_USERNAME = (
+  process.env.ADMIN_USERNAME ?? BUSINESS_INFO.email
+).toLowerCase();
 const ADMIN_PASSCODE = process.env.ADMIN_PASSCODE ?? "jsr2026";
 
 function isAuthorized(request: Request): boolean {
-  const provided = request.headers.get("x-admin-passcode") ?? "";
-  return provided.length > 0 && provided === ADMIN_PASSCODE;
-}
-
-async function sendEmailNotification(
-  input: EnquiryInput,
-  enquiryId: string
-): Promise<boolean> {
-  const apiKey = process.env.RESEND_API_KEY;
-  if (!apiKey) return false;
-
-  const fromEmail = process.env.RESEND_FROM_EMAIL ?? "onboarding@resend.dev";
-
-  const textBody = [
-    `New Transport Enquiry (${enquiryId})`,
-    `----------------------------------------`,
-    `Company Name: ${input.companyName}`,
-    `Contact Person: ${input.contactPerson}`,
-    `Mobile Number: ${input.mobile}`,
-    `Email Address: ${input.email || "Not provided"}`,
-    `Pickup Location: ${input.pickup}`,
-    `Delivery Location: ${input.delivery}`,
-    `Cargo Type: ${input.cargoType}`,
-    `Load Details: ${input.loadDetails || "Not provided"}`,
-    `Vehicle Requirement: ${input.vehicleReq}`,
-    `Transportation Frequency: ${input.frequency}`,
-    `Additional Requirements: ${input.notes || "None"}`,
-  ].join("\n");
-
-  try {
-    const res = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        from: `JAI SRI RAM TRANSPORT <${fromEmail}>`,
-        to: [BUSINESS_INFO.email],
-        reply_to: input.email || undefined,
-        subject: `New Transport Enquiry [${enquiryId}] - ${input.companyName}`,
-        text: textBody,
-      }),
-    });
-    return res.ok;
-  } catch {
-    return false;
-  }
+  const username = (request.headers.get("x-admin-username") ?? "")
+    .trim()
+    .toLowerCase();
+  const passcode = request.headers.get("x-admin-passcode") ?? "";
+  return (
+    username === ADMIN_USERNAME &&
+    passcode.length > 0 &&
+    passcode === ADMIN_PASSCODE
+  );
 }
 
 export async function POST(request: Request) {
@@ -105,12 +69,8 @@ export async function POST(request: Request) {
     };
 
     const enquiry = await addEnquiry(input);
-    const emailSent = await sendEmailNotification(input, enquiry.id);
 
-    return NextResponse.json(
-      { ok: true, enquiry, emailSent },
-      { status: 201 }
-    );
+    return NextResponse.json({ ok: true, enquiry }, { status: 201 });
   } catch {
     return NextResponse.json(
       { ok: false, error: "Invalid request payload." },
